@@ -9,14 +9,14 @@ const tokenSchema = z.object({
 
 const BAD_LINK = "This booking link is not valid. Start again from the first step.";
 
-async function buildInput(request_id: string, public_token: string) {
+export type SlotOverrides = { jobMinutes?: number; toOrder?: Array<{ name: string }> };
+
+/** public_token null = caller is a verified owner. */
+export async function buildInput(request_id: string, public_token: string | null, overrides: SlotOverrides = {}) {
   const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
-  const { data: req } = await admin
-    .from("requests")
-    .select("id, public_token, status, postcode, lat, lng")
-    .eq("id", request_id)
-    .eq("public_token", public_token)
-    .maybeSingle();
+  let q = admin.from("requests").select("id, public_token, status, postcode, lat, lng").eq("id", request_id);
+  if (public_token !== null) q = q.eq("public_token", public_token);
+  const { data: req } = await q.maybeSingle();
   if (!req) throw new Error(BAD_LINK);
 
   const [settingsRes, hoursRes, blockedRes, northRes, readRes] = await Promise.all([
@@ -37,9 +37,9 @@ async function buildInput(request_id: string, public_token: string) {
 
   const read = readRes.data;
   const diagnostic = !read || read.confidence !== "high" || !read.job_minutes;
-  const jobMinutes = diagnostic ? 30 : roundUp(read.job_minutes!, 15);
+  const jobMinutes = overrides.jobMinutes ?? (diagnostic ? 30 : roundUp(read.job_minutes!, 15));
   const parts = ((read?.parts as Array<{ name: string; status: string }> | null) ?? []);
-  const toOrder = diagnostic ? [] : parts.filter((p) => p.status === "order_needed");
+  const toOrder = overrides.toOrder ?? (diagnostic ? [] : parts.filter((p) => p.status === "order_needed"));
   const leadDays = Number(settings.supplier_lead_days);
   const earliestDayOffset = toOrder.length > 0 ? Math.max(1, leadDays) : 1;
 
@@ -85,7 +85,7 @@ async function buildInput(request_id: string, public_token: string) {
     jobMinutes,
     earliestDayOffset,
   };
-  return { admin, req, input, diagnostic, toOrder, isNorth };
+  return { admin, req, input, diagnostic, toOrder, isNorth, district, leadDays };
 }
 
 const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short" });
