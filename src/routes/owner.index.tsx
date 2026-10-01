@@ -491,7 +491,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
                 <textarea className="w-full rounded-xl border border-divider bg-white px-3 py-2 text-[15px] focus:outline-none focus:ring-2 focus:ring-ring" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
               </label>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button className="w-full sm:flex-1" disabled={busy || reason.trim().length < 3} onClick={doDecline}>{busy ? "Sending" : "Decline and tell them"}</Button>
+                <Button className="w-full sm:flex-1" disabled={busy || reason.trim().length < 3} onClick={doDecline}>{busy ? "Declining…" : "Decline and tell them"}</Button>
                 <Button variant="outline" onClick={() => setMode("view")}>Cancel</Button>
               </div>
             </div>

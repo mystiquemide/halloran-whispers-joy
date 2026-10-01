@@ -194,7 +194,7 @@ function SettingsPage() {
               <Button onClick={load}>Try again</Button>
             </div>
           ) : !data ? (
-            <p className="text-muted-foreground">Loading settings…</p>
+            <p className="text-muted-foreground">Loading your settings…</p>
           ) : (
             <SettingsForm data={data} />
           )}

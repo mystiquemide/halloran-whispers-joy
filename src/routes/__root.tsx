@@ -42,7 +42,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <AppShell>
       <Container>
         <div className="py-16">
-          <h1 className="text-heading">Something went wrong</h1>
+          <h1 className="text-heading">That page didn't load</h1>
           <p className="mt-3 text-warm-gray">
             Try again. If it keeps happening, message Sam on WhatsApp.
           </p>

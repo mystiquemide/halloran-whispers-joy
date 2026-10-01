@@ -138,7 +138,7 @@ function SlotsPage() {
               <div className="mt-8 rounded-2xl bg-white p-6 shadow-card">
                 <p className="text-body text-ink">Sam's full this week. Send your request and he'll message you with a time.</p>
                 <Button className="mt-4 w-full" disabled={sending} onClick={() => send(null)}>
-                  {sending ? "Sending" : "Send request without a time"}
+                  {sending ? "Sending to Sam…" : "Send request without a time"}
                 </Button>
               </div>
             ) : (
@@ -173,7 +173,7 @@ function SlotsPage() {
                 </div>
                 {sendError && <p className="mt-4 text-[14px] text-baba-red">{sendError}</p>}
                 <Button className="mt-8 w-full" disabled={!picked || sending} onClick={() => send(picked)}>
-                  {sending ? "Sending" : "Request this time"}
+                  {sending ? "Sending to Sam…" : "Request this time"}
                 </Button>
               </>
             )}

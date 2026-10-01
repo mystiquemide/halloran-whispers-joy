@@ -497,7 +497,7 @@ function BookPage() {
               disabled={!detailsOk || submitting || postcodeState.status === "outside"}
               onClick={onSubmit}
             >
-              {submitting ? "Sending…" : "Read my job"}
+              {submitting ? "Sending your job to Sam…" : "Read my job"}
             </Button>
           </section>
         )}

@@ -128,7 +128,7 @@ function Hero({ info }: { info: LandingInfo }) {
                 <label htmlFor="pc" className="text-[14px] text-white">Your postcode</label>
                 <div className="mt-2 flex gap-2">
                   <Input id="pc" value={pc} onChange={(e) => setPc(e.target.value.toUpperCase())} placeholder="SK4 1AA" autoComplete="postal-code" className="bg-white text-ink" />
-                  <Button type="submit" variant="light" disabled={busy}>{busy ? "Checking" : "Check"}</Button>
+                  <Button type="submit" variant="light" disabled={busy}>{busy ? "Checking…" : "Check"}</Button>
                 </div>
                 {result && <p role="status" className="mt-3 text-[16px] font-medium text-white">{result}</p>}
               </form>

@@ -427,7 +427,7 @@ function EditForm({
       {err && <p className="text-[14px] text-baba-red">{err}</p>}
       <div className="flex gap-3">
         <Button type="submit" disabled={saving}>
-          {saving ? "Saving" : "Save changes"}
+          {saving ? "Saving…" : "Save changes"}
         </Button>
         <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
