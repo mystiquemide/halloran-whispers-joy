@@ -108,9 +108,15 @@ function SlotsPage() {
         {loadError && (
           <div className="mt-8 rounded-2xl bg-white p-6 shadow-card">
             <p className="text-body text-soft-ink">{loadError}</p>
-            <Button className="mt-4" onClick={load}>
-              Try again
-            </Button>
+            {loadError.includes("not valid") ? (
+              <Button asChild className="mt-4">
+                <Link to="/book">Start a booking</Link>
+              </Button>
+            ) : (
+              <Button className="mt-4" onClick={load}>
+                Try again
+              </Button>
+            )}
           </div>
         )}
 
