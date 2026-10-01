@@ -29,6 +29,13 @@
       "when": 1790870671473,
       "tag": "0003_bookings_one_per_request",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790877231281,
+      "tag": "0004_lock_cron_tokens",
+      "breakpoints": true
     }
   ]
 }
