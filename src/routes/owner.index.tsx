@@ -5,6 +5,9 @@ import { toast } from "sonner";
 import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { approveRequest, declineRequest, getRequestDetail, listRequests, ownerSlots } from "@/lib/owner.functions";
+import { northLine } from "@/lib/parts-wording";
+
+const timeOnly = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 export const Route = createFileRoute("/owner/")({
   head: () => ({
@@ -269,7 +272,8 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       if (res.waUrl && tab) tab.location.href = res.waUrl;
       else tab?.close();
       setSent({ message: res.message, waUrl: res.waUrl });
-      toast(res.waUrl ? "Booked. WhatsApp is open with the message ready to send." : "Booked. This mobile number can't open WhatsApp, so copy the message instead.");
+      const emailNote = res.email === "sent" ? " Confirmation email sent." : " Email not sent.";
+      toast((res.waUrl ? "Booked. WhatsApp is open with the message ready to send." : "Booked. This mobile number can't open WhatsApp, so copy the message instead.") + emailNote);
       setMode("view");
       await load();
       onChanged();
@@ -380,6 +384,9 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
           {" · "}{d.booking?.job_minutes ?? d.jobMinutes} min
           {d.driveMinutes != null && ` · approx ${d.driveMinutes} min from ${d.driveFrom}`}
         </p>
+        {d.northCutoff && slotEnd && (
+          <p className="mt-1 text-[14px] text-soft-ink">{northLine(d.northCutoff, timeOnly.format(new Date(slotEnd)))}</p>
+        )}
         <h3 className="mt-4 text-[17px] font-semibold">Parts</h3>
         {(r?.parts.length ?? 0) === 0 ? (
           <p className="mt-2 text-[15px] text-soft-ink">No parts named. Bring the diagnostic kit.</p>
@@ -396,8 +403,10 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
           </ul>
         )}
         {d.status === "declined" && d.declined_reason && <p className="mt-4 text-[15px] text-soft-ink">Reason given: {d.declined_reason}</p>}
-        {(d.status === "approved" || d.status === "declined") && (
-          <p className="mt-4 text-[14px] text-warm-gray">Email not sent. Email isn't set up for this business yet.</p>
+        {d.status === "approved" && d.booking && (
+          <p className="mt-4 text-[14px] text-warm-gray">
+            {d.booking.email_sent ? "Confirmation email sent." : d.email ? "Email not sent." : "Email not sent. No email address given."}
+          </p>
         )}
       </div>
 

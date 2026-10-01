@@ -2,6 +2,7 @@ import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { getRequestStatus, rebookDeclined } from "@/lib/status.functions";
+import { partsPhrase } from "@/lib/parts-wording";
 import { Button } from "@/components/ui/button";
 
 const desc = "Check your repair request with Sam at Halloran Appliance Repair, Stockport. See your time, parts and whether it is approved.";
@@ -171,9 +172,9 @@ function StatusPage() {
             <dd className="font-medium">{s.postcode ?? "Not given"}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">Parts</dt>
+            <dt className="text-muted-foreground">Sam will bring</dt>
             <dd className="font-medium">
-              {s.parts.length ? s.parts.join(", ") : "None expected"}
+              {partsPhrase(s.parts, "his diagnostic kit")}
               {s.parts_status === "order_needed" && <span className="block text-xs text-muted-foreground">Being ordered</span>}
               {s.parts_status === "on_van" && s.parts.length > 0 && <span className="block text-xs text-muted-foreground">On the van</span>}
             </dd>

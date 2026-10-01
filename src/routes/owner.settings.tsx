@@ -506,7 +506,7 @@ function AreaCard({ initial, cutoff }: { initial: string[]; cutoff: string }) {
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
       <AutoField
-        label="North cutoff time (UK time)"
+        label="North of the M60 jobs finish by (UK time)"
         type="time"
         mono
         initial={hhmm(cutoff)}
