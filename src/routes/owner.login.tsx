@@ -34,9 +34,9 @@ function friendly(message: string, status?: number) {
     return "That email and password don't match.";
   }
   if (m.includes("fetch") || m.includes("network")) {
-    return "Can't reach the server. Check your connection and try again.";
+    return "We can't connect right now. Check your signal and try again.";
   }
-  return message;
+  return "That didn't work. Check your email and password and try again.";
 }
 
 const fieldCls =
@@ -64,7 +64,7 @@ function LoginPage() {
       }
       navigate({ href: safeNext(next) });
     } catch {
-      setError("Can't reach the server. Check your connection and try again.");
+      setError("We can't connect right now. Check your signal and try again.");
     } finally {
       setBusy(false);
     }
@@ -84,7 +84,7 @@ function LoginPage() {
       if (error) setError(friendly(error.message, error.status));
       else setNotice("If that email has an account, a reset link is on its way.");
     } catch {
-      setError("Can't reach the server. Check your connection and try again.");
+      setError("We can't connect right now. Check your signal and try again.");
     }
   }
 

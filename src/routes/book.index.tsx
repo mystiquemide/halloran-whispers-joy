@@ -238,7 +238,7 @@ function BookPage() {
       });
       navigate({ to: "/book/read", search: { fresh: true } });
     } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setSubmitError(e instanceof Error ? e.message : "That didn't work. Check your signal and try again.");
       setSubmitting(false);
     }
   }
@@ -497,7 +497,7 @@ function BookPage() {
               disabled={!detailsOk || submitting || postcodeState.status === "outside"}
               onClick={onSubmit}
             >
-              {submitting ? "Sending…" : "Read my job"}
+              {submitting ? "Sending your job to Sam…" : "Read my job"}
             </Button>
           </section>
         )}

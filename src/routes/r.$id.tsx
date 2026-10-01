@@ -106,7 +106,7 @@ function StatusPage() {
       sessionStorage.setItem("halloran_token", id);
       navigate({ to: "/book/slots" });
     } catch (e) {
-      setRebookError(e instanceof Error ? e.message : "Could not reopen your request. Please try again.");
+      setRebookError(e instanceof Error ? e.message : "We couldn't reopen your request. Check your signal and try again.");
       setRebooking(false);
     }
   }

@@ -83,7 +83,7 @@ function Inbox() {
     try {
       setList((await fetchList()) as List);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not load requests.");
+      setErr(e instanceof Error ? e.message : "Couldn't load your requests. Refresh to try again.");
     }
   }, [fetchList]);
   useEffect(() => {
@@ -238,7 +238,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       setLen(x.booking?.job_minutes ?? x.jobMinutes);
       setParts(x.read?.parts ?? []);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not load this request.");
+      setErr(e instanceof Error ? e.message : "Couldn't load this request. Close it and open it again.");
     }
   }, [fetchDetail, id]);
   useEffect(() => {
@@ -275,7 +275,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       onChanged();
     } catch (e) {
       tab?.close();
-      setActionErr(e instanceof Error ? e.message : "Could not approve. Please try again.");
+      setActionErr(e instanceof Error ? e.message : "Couldn't approve that one. Tap Approve again.");
     } finally {
       setBusy(false);
     }
@@ -291,7 +291,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       await load();
       onChanged();
     } catch (e) {
-      setActionErr(e instanceof Error ? e.message : "Could not decline. Please try again.");
+      setActionErr(e instanceof Error ? e.message : "Couldn't decline that one. Tap Decline again.");
     } finally {
       setBusy(false);
     }
@@ -491,7 +491,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
                 <textarea className="w-full rounded-xl border border-divider bg-white px-3 py-2 text-[15px] focus:outline-none focus:ring-2 focus:ring-ring" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
               </label>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button className="w-full sm:flex-1" disabled={busy || reason.trim().length < 3} onClick={doDecline}>{busy ? "Sending" : "Decline and tell them"}</Button>
+                <Button className="w-full sm:flex-1" disabled={busy || reason.trim().length < 3} onClick={doDecline}>{busy ? "Declining…" : "Decline and tell them"}</Button>
                 <Button variant="outline" onClick={() => setMode("view")}>Cancel</Button>
               </div>
             </div>

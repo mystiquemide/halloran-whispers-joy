@@ -58,7 +58,7 @@ export const rebookDeclined = createServerFn({ method: "POST" })
         .update({ status: "read", requested_start: null, requested_end: null })
         .eq("id", req.id)
         .eq("status", "declined");
-      if (error) throw new Error("Could not reopen your request. Please try again.");
+      if (error) throw new Error("We couldn't reopen your request. Check your signal and try again.");
     }
     return { request_id: req.id as string };
   });

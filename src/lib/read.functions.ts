@@ -43,7 +43,7 @@ export const startRead = createServerFn({ method: "POST" })
       .update({ read_runs: (req.read_runs ?? 0) + 1, status: "reading" })
       .eq("id", req.id);
     const { error } = await admin.from("job_reads").insert({ request_id: req.id, raw: {} });
-    if (error) throw new Error("Could not start the read. Please try again.");
+    if (error) throw new Error("We couldn't start reading your job. Try again in a minute.");
     return { limited: false as const, hasVoice: !!req.voice_path, hasVideo: !!req.video_path };
   });
 
@@ -106,7 +106,7 @@ export const plateStep = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { admin, req } = await loadRequest(data.request_id, data.public_token);
     const read = await latestRead(admin, req.id);
-    if (!read) throw new Error("Could not find this read. Please try again.");
+    if (!read) throw new Error("We couldn't find this job. Start again from the booking page.");
     const { downloadFile, blobToDataUrl, readJob, matchParts, READ_MODEL } = await import("./read.server");
 
     let plateDataUrl: string | null = null;
@@ -218,6 +218,6 @@ export const saveCorrections = createServerFn({ method: "POST" })
       if ((ai ?? "") !== (customer ?? "")) corrections.push({ field: f, ai_value: ai, customer_value: customer });
     }
     const { error } = await admin.from("job_reads").update({ corrections }).eq("id", read.id);
-    if (error) throw new Error("Could not save your changes. Please try again.");
+    if (error) throw new Error("We couldn't save your changes. Tap save again.");
     return { corrections };
   });

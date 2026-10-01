@@ -64,7 +64,7 @@ export const listRequests = createServerFn({ method: "POST" })
       .in("status", ["requested", "approved", "declined"])
       .order("created_at", { ascending: false })
       .limit(200);
-    if (error) throw new Error("Could not load requests.");
+    if (error) throw new Error("Couldn't load your requests. Refresh to try again.");
     const reads = await latestReads(sb, (reqs ?? []).map((r: any) => r.id));
     const { data: bookings } = await sb.from("bookings").select("request_id, start_at, end_at");
     const bookingBy = new Map<string, any>((bookings ?? []).map((b: any) => [b.request_id, b]));
@@ -276,7 +276,7 @@ export const approveRequest = createServerFn({ method: "POST" })
     if (error) {
       // A second click raced us: the unique index kept it to one booking.
       const { data: again } = await admin.from("bookings").select("*").eq("request_id", r.id).maybeSingle();
-      if (!again) throw new Error("Could not create the booking. Please try again.");
+      if (!again) throw new Error("Couldn't create the booking. Tap Approve again.");
       booking = again;
     }
     if (data.adjust && read) {
@@ -299,6 +299,6 @@ export const declineRequest = createServerFn({ method: "POST" })
     if (!r) throw new Error("That request doesn't exist.");
     if (r.status !== "requested") throw new Error("Only new requests can be declined.");
     const { error } = await admin.from("requests").update({ status: "declined", declined_reason: data.reason }).eq("id", data.id);
-    if (error) throw new Error("Could not decline. Please try again.");
+    if (error) throw new Error("Couldn't decline that one. Tap Decline again.");
     return { email: "unavailable" as const };
   });

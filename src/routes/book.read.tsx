@@ -117,7 +117,7 @@ function ReadPage() {
       setPhase("done");
     } catch (e) {
       if (runId.current !== my) return;
-      setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setError(e instanceof Error ? e.message : "That didn't work. Check your signal and try again.");
       setPhase("error");
     } finally {
       clearTimeout(timer);
@@ -427,7 +427,7 @@ function EditForm({
       {err && <p className="text-[14px] text-baba-red">{err}</p>}
       <div className="flex gap-3">
         <Button type="submit" disabled={saving}>
-          {saving ? "Saving" : "Save changes"}
+          {saving ? "Saving…" : "Save changes"}
         </Button>
         <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
