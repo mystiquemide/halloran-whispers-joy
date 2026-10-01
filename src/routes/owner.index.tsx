@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
@@ -183,7 +183,7 @@ function Inbox() {
   );
 }
 
-function MobileSheet({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+function MobileSheet({ onClose, children }: { onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!window.matchMedia("(max-width: 767px)").matches) return;
