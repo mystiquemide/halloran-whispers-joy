@@ -16,11 +16,20 @@ function PublicHeader({ showBook }: { showBook: boolean }) {
           <Link to="/" aria-label="Halloran home">
             <HalloranLogo />
           </Link>
-          {showBook && (
-            <Button asChild>
-              <Link to="/book">Book a repair</Link>
-            </Button>
-          )}
+          <div className="flex items-center gap-6">
+            {isHome && (
+              <nav className="hidden items-center gap-6 md:flex">
+                <a href="#how" className="text-[15px] font-medium text-soft-ink hover:text-ink">How it works</a>
+                <a href="#prices" className="text-[15px] font-medium text-soft-ink hover:text-ink">Prices</a>
+                <a href="#faq" className="text-[15px] font-medium text-soft-ink hover:text-ink">FAQ</a>
+              </nav>
+            )}
+            {showBook && (
+              <Button asChild>
+                <Link to="/book">Book a repair</Link>
+              </Button>
+            )}
+          </div>
         </div>
       </Container>
     </header>
