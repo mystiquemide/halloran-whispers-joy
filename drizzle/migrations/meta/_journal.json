@@ -15,6 +15,13 @@
       "when": 1790868469671,
       "tag": "0001_intake_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790870310837,
+      "tag": "0002_request_slot_fn",
+      "breakpoints": true
     }
   ]
 }

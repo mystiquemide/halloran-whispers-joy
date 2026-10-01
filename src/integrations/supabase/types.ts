@@ -394,6 +394,10 @@ export type Database = {
         Returns: boolean
       }
       is_owner: { Args: never; Returns: boolean }
+      request_slot: {
+        Args: { p_end: string; p_request_id: string; p_start: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "owner"
