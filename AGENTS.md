@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Public and owner headers live in one AppShell rendered by __root; it picks the header from the pathname. Why: one place for chrome across all routes.
