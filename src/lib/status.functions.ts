@@ -31,7 +31,7 @@ export const getRequestStatus = createServerFn({ method: "GET" })
       request_id: req.id as string,
       status: req.status as string,
       postcode: req.postcode as string | null,
-      appliance: (typeof corr.appliance === "string" ? corr.appliance : null) ?? read?.appliance ?? req.appliance_hint ?? null,
+      appliance: (typeof corr["appliance"] === "string" ? (corr["appliance"] as string) : null) ?? read?.appliance ?? req.appliance_hint ?? null,
       start: start as string | null,
       end: end as string | null,
       job_minutes: booking?.job_minutes ?? read?.job_minutes ?? (start && end ? Math.round((+new Date(end) - +new Date(start)) / 60000) : null),
