@@ -2,6 +2,7 @@ import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { getRequestStatus, rebookDeclined } from "@/lib/status.functions";
+import { partsPhrase } from "@/lib/parts-wording";
 import { Button } from "@/components/ui/button";
 
 const desc = "Check your repair request with Sam at Halloran Appliance Repair, Stockport. See your time, parts and whether it is approved.";
