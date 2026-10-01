@@ -11,3 +11,4 @@
 
 - Public and owner headers live in one AppShell rendered by __root; it picks the header from the pathname. Why: one place for chrome across all routes.
 - Anonymous visitors get no direct table or storage access; every customer action goes through server functions using the admin client. Why: customers never sign in, so RLS is owner-only.
+- The AI job read runs as separate server steps (start, voice, video, plate) so the customer sees real progress; read confidence is always decided on the server, never by the model. Why: honest progress and injection-proof confidence.
