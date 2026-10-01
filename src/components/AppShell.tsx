@@ -86,8 +86,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const hideBook = pathname.startsWith("/book") || pathname.startsWith("/r/");
   return (
     <div className="min-h-screen bg-cream text-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[12px] focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">Skip to main content</a>
       {isOwner ? <OwnerHeader /> : <PublicHeader showBook={!hideBook} isHome={pathname === "/"} />}
-      <main>{children}</main>
+      <main id="main" tabIndex={-1} className="outline-none">{children}</main>
     </div>
   );
 }
