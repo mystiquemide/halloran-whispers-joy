@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { allCandidates, postcodeDistrict, proposeSlots, travelMinutes, londonParts } from "./slots";
 import { buildInput } from "./slots.functions";
+import { partsPhrase } from "./parts-wording";
 
 const APPLIANCE_LABEL: Record<string, string> = {
   washing_machine: "washing machine",
@@ -36,9 +37,46 @@ export function whatsappDigits(mobile: string | null) {
 const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short" });
 const timeFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
+function kitPhrase(parts: Part[], diagnostic: boolean, fallback = "my diagnostic kit") {
+  return diagnostic ? fallback : partsPhrase(parts.map((p) => p.name), fallback);
+}
+
 function waMessage(o: { name: string | null; owner: string; start: Date; end: Date; appliance: string; parts: Part[]; diagnostic: boolean }) {
-  const kit = o.diagnostic || o.parts.length === 0 ? "my diagnostic kit" : o.parts.map((p) => p.name.toLowerCase()).join(" and ");
+  const kit = kitPhrase(o.parts, o.diagnostic);
   return `Hi ${o.name ?? "there"}, it's ${o.owner} from Halloran. You're booked ${dayFmt.format(o.start)} ${timeFmt.format(o.start)} to ${timeFmt.format(o.end)} (UK time) for your ${o.appliance}. I'll bring ${kit}. Reply here if anything changes.`;
+}
+
+type EmailState = "sent" | "not_sent" | "no_address";
+
+async function sendConfirmation(admin: any, r: any, b: any, appliance: string, parts: Part[], diagnostic: boolean): Promise<EmailState> {
+  if (b.confirmation_email_sent_at) return "sent";
+  if (!r.email) return "no_address";
+  try {
+    const { sendTemplateEmail } = await import("./email-templates/send-email");
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const siteUrl = process.env["VITE_SITE_URL"] ?? new URL(getRequest().url).origin;
+    const start = new Date(b.start_at);
+    const end = new Date(b.end_at);
+    const res = await sendTemplateEmail("booking-confirmation", r.email, {
+      templateData: {
+        firstName: (r.customer_name ?? "").split(" ")[0] || "there",
+        dayLabel: dayFmt.format(start),
+        startLabel: timeFmt.format(start),
+        endLabel: timeFmt.format(end),
+        appliance,
+        bring: kitPhrase(parts, diagnostic, "his diagnostic kit"),
+        postcode: r.postcode ?? "",
+        statusUrl: r.public_token ? `${siteUrl}/r/${r.public_token}` : "",
+      },
+      idempotencyKey: `booking-confirmation-${b.id}`,
+    });
+    if (!res.sent) return "not_sent";
+    await admin.from("bookings").update({ confirmation_email_sent_at: new Date().toISOString() }).eq("id", b.id);
+    return "sent";
+  } catch (err) {
+    console.error("confirmation email failed", b.id, err instanceof Error ? err.message : err);
+    return "not_sent";
+  }
 }
 
 async function latestReads(supabase: any, ids: string[]) {
@@ -164,7 +202,7 @@ export const getRequestDetail = createServerFn({ method: "POST" })
           }
         : null,
       booking: booking
-        ? { start: booking.start_at as string, end: booking.end_at as string, job_minutes: booking.job_minutes as number, parts_status: booking.parts_status as string, part_eta: booking.part_eta as string | null }
+        ? { start: booking.start_at as string, end: booking.end_at as string, job_minutes: booking.job_minutes as number, parts_status: booking.parts_status as string, part_eta: booking.part_eta as string | null, email_sent: !!(booking as any).confirmation_email_sent_at }
         : null,
     };
   });
@@ -212,7 +250,7 @@ export const approveRequest = createServerFn({ method: "POST" })
     const { data: settings } = await admin.from("settings").select("owner_first_name, supplier_lead_days").eq("id", 1).single();
 
     const appliance = APPLIANCE_LABEL[(corrected(read, "appliance") ?? r.appliance_hint ?? "other") as string] ?? "appliance";
-    const finish = (b: { start_at: string; end_at: string }, parts: Part[], diagnostic: boolean) => {
+    const finish = async (b: any, parts: Part[], diagnostic: boolean) => {
       const digits = whatsappDigits(r.mobile);
       const message = waMessage({
         name: r.customer_name,
@@ -223,11 +261,12 @@ export const approveRequest = createServerFn({ method: "POST" })
         parts,
         diagnostic,
       });
+      const email = await sendConfirmation(admin, r, b, appliance, parts, diagnostic);
       return {
         message,
         waUrl: digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null,
         name: r.customer_name as string | null,
-        email: "unavailable" as const,
+        email,
       };
     };
 
