@@ -39,7 +39,7 @@ export function haversineKm(a: LatLng, b: LatLng) {
 
 export function travelMinutes(a: LatLng | null, b: LatLng | null) {
   if (!a || !b) return UNKNOWN_TRAVEL;
-  return roundUp(((haversineKm(a, b) * 1.3) / 30) * 60, 5);
+  return Math.max(5, roundUp(((haversineKm(a, b) * 1.3) / 30) * 60, 5));
 }
 
 export function toMinutes(t: string) {
