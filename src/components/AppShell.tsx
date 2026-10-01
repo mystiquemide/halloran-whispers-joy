@@ -1,0 +1,80 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { HalloranLogo } from "./HalloranLogo";
+import { Button } from "./ui/button";
+
+export function Container({ children }: { children: ReactNode }) {
+  return <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">{children}</div>;
+}
+
+function PublicHeader({ showBook }: { showBook: boolean }) {
+  return (
+    <header className="h-[73px] border-b border-divider bg-cream">
+      <Container>
+        <div className="flex h-[72px] items-center justify-between">
+          <Link to="/" aria-label="Halloran home">
+            <HalloranLogo />
+          </Link>
+          {showBook && (
+            <Button asChild>
+              <Link to="/book">Book a repair</Link>
+            </Button>
+          )}
+        </div>
+      </Container>
+    </header>
+  );
+}
+
+const ownerLinks = [
+  { to: "/owner", label: "Requests" },
+  { to: "/owner/today", label: "Today" },
+  { to: "/owner/settings", label: "Settings" },
+] as const;
+
+function OwnerHeader() {
+  return (
+    <header className="h-[73px] border-b border-divider bg-cream">
+      <Container>
+        <div className="flex h-[72px] items-center justify-between">
+          <Link to="/owner" aria-label="Halloran requests">
+            <HalloranLogo />
+          </Link>
+          <nav className="flex items-center gap-5">
+            {ownerLinks.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                activeOptions={{ exact: true }}
+                className="border-b-2 border-transparent py-1 text-[15px] font-medium text-warm-gray"
+                activeProps={{ className: "!border-baba-red !text-ink" }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </Container>
+    </header>
+  );
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isOwner = pathname.startsWith("/owner") && pathname !== "/owner/login";
+  const hideBook = pathname.startsWith("/book") || pathname.startsWith("/r/");
+  return (
+    <div className="min-h-screen bg-cream text-ink">
+      {isOwner ? <OwnerHeader /> : <PublicHeader showBook={!hideBook} />}
+      <main>{children}</main>
+    </div>
+  );
+}
+
+export function PageTitle({ children }: { children: ReactNode }) {
+  return (
+    <Container>
+      <h1 className="text-heading py-12">{children}</h1>
+    </Container>
+  );
+}
