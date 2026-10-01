@@ -6,6 +6,7 @@ import { createRequest, getUploadUrl, submitRequest, haversineKm } from "@/lib/i
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/book/")({
+  validateSearch: (s: Record<string, unknown>) => ({ retake: s.retake === true || s.retake === "true" ? true : undefined }),
   head: () => ({
     meta: [
       { title: "Book a repair | Halloran Appliance Repair" },
@@ -52,7 +53,8 @@ function loadSession() {
 
 function BookPage() {
   const navigate = useNavigate();
-  const [step, setStep] = useState(1);
+  const { retake } = Route.useSearch();
+  const [step, setStep] = useState(retake ? 3 : 1);
   const [session, setSession] = useState<{ id: string; token: string; coverage: { base_lat: number; base_lng: number; coverage_km: number } | null } | null>(null);
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -232,7 +234,7 @@ function BookPage() {
           access_notes: accessNotes.trim() || null,
         },
       });
-      navigate({ to: "/book/read" });
+      navigate({ to: "/book/read", search: { fresh: true } });
     } catch (e) {
       setSubmitError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
       setSubmitting(false);
@@ -414,8 +416,8 @@ function BookPage() {
               </div>
             )}
 
-            <Button className="mt-8 w-full" disabled={!plateReady} onClick={() => setStep(4)}>
-              Next
+            <Button className="mt-8 w-full" disabled={!plateReady} onClick={() => (retake ? navigate({ to: "/book/read", search: { fresh: true } }) : setStep(4))}>
+              {retake ? "Read it again" : "Next"}
             </Button>
           </section>
         )}
