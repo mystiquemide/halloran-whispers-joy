@@ -8,7 +8,7 @@ export function Container({ children }: { children: ReactNode }) {
   return <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">{children}</div>;
 }
 
-function PublicHeader({ showBook }: { showBook: boolean }) {
+function PublicHeader({ showBook, isHome }: { showBook: boolean; isHome: boolean }) {
   return (
     <header className="h-[73px] border-b border-divider bg-cream">
       <Container>
@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const hideBook = pathname.startsWith("/book") || pathname.startsWith("/r/");
   return (
     <div className="min-h-screen bg-cream text-ink">
-      {isOwner ? <OwnerHeader /> : <PublicHeader showBook={!hideBook} />}
+      {isOwner ? <OwnerHeader /> : <PublicHeader showBook={!hideBook} isHome={pathname === "/"} />}
       <main>{children}</main>
     </div>
   );
