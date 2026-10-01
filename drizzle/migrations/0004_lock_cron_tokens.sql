@@ -1,0 +1,1 @@
+REVOKE ALL ON public.cron_tokens FROM anon, authenticated;

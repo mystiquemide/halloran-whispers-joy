@@ -13,15 +13,15 @@ function PublicHeader({ showBook, isHome }: { showBook: boolean; isHome: boolean
     <header className="h-[73px] border-b border-divider bg-cream">
       <Container>
         <div className="flex h-[72px] items-center justify-between">
-          <Link to="/" aria-label="Halloran home">
+          <Link to="/" aria-label="Halloran home" className="inline-flex min-h-11 items-center">
             <HalloranLogo />
           </Link>
           <div className="flex items-center gap-6">
             {isHome && (
               <nav className="hidden items-center gap-6 md:flex">
-                <a href="#how" className="text-[15px] font-medium text-soft-ink hover:text-ink">How it works</a>
-                <a href="#prices" className="text-[15px] font-medium text-soft-ink hover:text-ink">Prices</a>
-                <a href="#faq" className="text-[15px] font-medium text-soft-ink hover:text-ink">FAQ</a>
+                <a href="#how" className="inline-flex min-h-11 items-center text-[15px] font-medium text-soft-ink hover:text-ink">How it works</a>
+                <a href="#prices" className="inline-flex min-h-11 items-center text-[15px] font-medium text-soft-ink hover:text-ink">Prices</a>
+                <a href="#faq" className="inline-flex min-h-11 items-center text-[15px] font-medium text-soft-ink hover:text-ink">FAQ</a>
               </nav>
             )}
             {showBook && (
@@ -48,7 +48,7 @@ function OwnerHeader() {
     <header className="h-[73px] border-b border-divider bg-cream">
       <Container>
         <div className="flex h-[72px] items-center justify-between">
-          <Link to="/owner" aria-label="Halloran requests">
+          <Link to="/owner" aria-label="Halloran requests" className="inline-flex min-h-11 items-center">
             <HalloranLogo />
           </Link>
           <nav className="flex items-center gap-3 sm:gap-5">
@@ -57,7 +57,7 @@ function OwnerHeader() {
                 key={l.to}
                 to={l.to}
                 activeOptions={{ exact: true }}
-                className="border-b-2 border-transparent py-1 text-[15px] font-medium text-warm-gray"
+                className="inline-flex min-h-11 items-center border-b-2 border-transparent text-[15px] font-medium text-warm-gray"
                 activeProps={{ className: "!border-baba-red !text-ink" }}
               >
                 {l.label}
@@ -69,7 +69,7 @@ function OwnerHeader() {
                 await supabase.auth.signOut();
                 navigate({ to: "/owner/login" });
               }}
-              className="py-1 text-[15px] font-medium text-warm-gray"
+              className="inline-flex min-h-11 items-center text-[15px] font-medium text-warm-gray"
             >
               Sign out
             </button>

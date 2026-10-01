@@ -295,10 +295,21 @@ export const declineRequest = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertOwner(context.supabase);
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
-    const { data: r } = await admin.from("requests").select("status").eq("id", data.id).maybeSingle();
+    const { data: r } = await admin.from("requests").select("status, customer_name, mobile, public_token").eq("id", data.id).maybeSingle();
     if (!r) throw new Error("That request doesn't exist.");
     if (r.status !== "requested") throw new Error("Only new requests can be declined.");
     const { error } = await admin.from("requests").update({ status: "declined", declined_reason: data.reason }).eq("id", data.id);
     if (error) throw new Error("Couldn't decline that one. Tap Decline again.");
-    return { email: "unavailable" as const };
+    const { data: settings } = await admin.from("settings").select("owner_first_name").eq("id", 1).single();
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const origin = process.env["VITE_SITE_URL"] ?? new URL(getRequest().url).origin;
+    const owner = settings?.owner_first_name ?? "Sam";
+    const reason = data.reason.replace(/[.!?]?$/, ".");
+    const message = `Hi ${r.customer_name ?? "there"}, it's ${owner} from Halloran. Sorry, I can't do that one: ${reason} You can pick another time here: ${origin}/r/${r.public_token}`;
+    const digits = whatsappDigits(r.mobile);
+    return {
+      email: "unavailable" as const,
+      message,
+      waUrl: digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null,
+    };
   });

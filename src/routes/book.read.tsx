@@ -195,9 +195,15 @@ function ReadPage() {
         {phase === "error" && (
           <div className="mt-8 rounded-2xl bg-white p-6 shadow-card">
             <p className="text-body text-soft-ink">{error}</p>
-            <Button className="mt-4" onClick={run}>
-              Try again
-            </Button>
+            {error?.includes("not valid") ? (
+              <Button asChild className="mt-4">
+                <Link to="/book">Start a booking</Link>
+              </Button>
+            ) : (
+              <Button className="mt-4" onClick={run}>
+                Try again
+              </Button>
+            )}
           </div>
         )}
 

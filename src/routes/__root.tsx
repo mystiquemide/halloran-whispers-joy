@@ -17,18 +17,17 @@ import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
+  // Rendered inside RootComponent's AppShell, so no second shell here.
   return (
-    <AppShell>
-      <Container>
-        <div className="py-16">
-          <h1 className="text-heading">That page doesn't exist</h1>
-          <p className="mt-3 text-warm-gray">Head back to the start or book a repair.</p>
-          <Button asChild className="mt-6">
-            <Link to="/">Back to Halloran</Link>
-          </Button>
-        </div>
-      </Container>
-    </AppShell>
+    <Container>
+      <div className="py-16">
+        <h1 className="text-heading">That page doesn't exist</h1>
+        <p className="mt-3 text-warm-gray">Head back to the start or book a repair.</p>
+        <Button asChild className="mt-6">
+          <Link to="/">Back to Halloran</Link>
+        </Button>
+      </div>
+    </Container>
   );
 }
 

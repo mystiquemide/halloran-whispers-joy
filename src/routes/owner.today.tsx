@@ -92,7 +92,7 @@ function Today() {
       const r = await sendEmails({ data: {} });
       if (r.due === 0) toast.success("Nothing to send. Tomorrow's reminders are all done.");
       else if (r.failed === 0) toast.success(`Sent ${r.sent} reminder${r.sent === 1 ? "" : "s"} for tomorrow.`);
-      else toast.error(`Sent ${r.sent}, but ${r.failed} failed. Tap the button again to retry.`);
+      else toast.error(`Sent ${r.sent}. ${r.failed} couldn't be delivered, so check that customer's email address or remind them on WhatsApp.`);
       void load(date);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Couldn't send the emails. Tap the button again.");

@@ -160,7 +160,7 @@ function StatusPage() {
         <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
           <div>
             <dt className="text-muted-foreground">Appliance</dt>
-            <dd className="font-medium capitalize">{s.appliance ? s.appliance.replace(/_/g, " ") : "Not known yet"}</dd>
+            <dd className="font-medium first-letter:uppercase">{s.appliance ? s.appliance.replace(/_/g, " ") : "Not known yet"}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">Job length</dt>

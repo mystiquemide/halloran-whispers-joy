@@ -282,15 +282,19 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
   }
 
   async function doDecline() {
+    const tab = window.open("", "_blank");
     setBusy(true);
     setActionErr(null);
     try {
-      await decline({ data: { id, reason } });
-      toast("Declined.");
+      const res = await decline({ data: { id, reason } });
+      if (res.waUrl && tab) tab.location.href = res.waUrl;
+      else tab?.close();
+      toast(res.waUrl ? "Declined. WhatsApp is open with your reason ready to send." : "Declined. They'll see your reason on their booking page.");
       setMode("view");
       await load();
       onChanged();
     } catch (e) {
+      tab?.close();
       setActionErr(e instanceof Error ? e.message : "Couldn't decline that one. Tap Decline again.");
     } finally {
       setBusy(false);

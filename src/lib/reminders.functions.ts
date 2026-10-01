@@ -15,6 +15,7 @@ export const sendRemindersNow = createServerFn({ method: 'POST' })
     await assertOwner(context.supabase)
     const { supabaseAdmin: admin } = await import('@/integrations/supabase/client.server')
     const { sendTomorrowReminders } = await import('./reminders.server')
-    const siteUrl = process.env['VITE_SITE_URL'] ?? 'https://halloran.lovable.app'
+    const { getRequest } = await import('@tanstack/react-start/server')
+    const siteUrl = process.env['VITE_SITE_URL'] ?? new URL(getRequest().url).origin
     return sendTomorrowReminders(admin, siteUrl)
   })
