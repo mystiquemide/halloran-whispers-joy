@@ -1,0 +1,1 @@
+create unique index if not exists bookings_request_id_key on public.bookings(request_id);

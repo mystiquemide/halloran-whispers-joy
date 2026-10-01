@@ -22,6 +22,13 @@
       "when": 1790870310837,
       "tag": "0002_request_slot_fn",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790870671473,
+      "tag": "0003_bookings_one_per_request",
+      "breakpoints": true
     }
   ]
 }
