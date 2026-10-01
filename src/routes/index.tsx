@@ -47,13 +47,7 @@ function openDays(hours: LandingInfo["hours"]) {
 }
 
 const t = (s: string | null) => (s ? s.slice(0, 5) : "");
-const PRICE_ORDER = ["washing_machine", "dishwasher", "oven", "tumble_dryer"];
-const PRICE_LABELS: Record<string, string> = {
-  washing_machine: "Washing machine",
-  dishwasher: "Dishwasher",
-  oven: "Oven",
-  tumble_dryer: "Tumble dryer",
-};
+const PRICE_ORDER = ["Washing machine", "Dishwasher", "Oven", "Tumble dryer"];
 
 function hoursLine(hours: LandingInfo["hours"]) {
   const groups: { days: number[]; time: string }[] = [];
@@ -227,7 +221,7 @@ function Prices({ info }: { info: LandingInfo }) {
         <ul className="mt-6 max-w-[640px]">
           {info.diagnostic_price > 0 && <Row label="Diagnostic visit" price={`£${info.diagnostic_price}`} />}
           {PRICE_ORDER.map((key) => info.prices.find((p) => p.appliance === key)).filter((p) => p !== undefined).map((p) => (
-            <Row key={p.appliance} label={`${PRICE_LABELS[p.appliance] ?? p.appliance} repair`} price={`from £${p.from_price}`} />
+            <Row key={p.appliance} label={`${p.appliance} repair`} price={`from £${p.from_price}`} />
           ))}
         </ul>
         <p className="mt-4 text-[16px] text-soft-ink">Parts are extra and Sam tells you the price before he fits them.</p>
