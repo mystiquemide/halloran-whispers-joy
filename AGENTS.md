@@ -13,3 +13,4 @@
 - Anonymous visitors get no direct table or storage access; every customer action goes through server functions using the admin client. Why: customers never sign in, so RLS is owner-only.
 - The AI job read runs as separate server steps (start, voice, video, plate) so the customer sees real progress; read confidence is always decided on the server, never by the model. Why: honest progress and injection-proof confidence.
 - Slot proposals come from a pure, unit-tested engine; the final slot claim goes through one locked database function. Why: no double bookings and testable rules.
+- Owner actions are server functions that verify is_owner first; bookings have one row per request (unique index) so approve is idempotent. Why: safe double clicks and owner-only writes.
