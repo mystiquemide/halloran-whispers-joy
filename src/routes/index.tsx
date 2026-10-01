@@ -172,7 +172,7 @@ function How() {
               {STEPS.map((s, i) => (
                 <li key={s.title} className="border-t border-white/20 last:border-b">
                   <button type="button" onClick={() => setActive(i)} aria-pressed={active === i} className={`flex w-full gap-4 border-l-4 py-5 pl-3 text-left ${active === i ? "border-white" : "border-transparent"}`}>
-                    <span className="font-sans tabular-nums text-[15px] text-white">0{i + 1}</span>
+                    <span className="num text-[15px] text-white">0{i + 1}</span>
                     <span>
                       <span className="block text-[19px] font-semibold text-white">{s.title}</span>
                       <span className="mt-1 block text-[16px] text-white">{s.body}</span>
@@ -208,7 +208,7 @@ function Row({ label, price }: { label: string; price: string }) {
     <li className="flex items-baseline gap-3 border-b border-divider py-4 text-[17px]">
       <span>{label}</span>
       <span aria-hidden className="flex-1 border-b border-dotted border-warm-gray" />
-      <span className="font-sans font-semibold tabular-nums">{price}</span>
+      <span className="num">{price}</span>
     </li>
   );
 }
@@ -291,7 +291,7 @@ function Footer({ info }: { info: LandingInfo }) {
           <HalloranLogo variant="white" />
           <div className="text-[14px] text-white md:text-right">
             <p>
-              Halloran Appliance Repair, Stockport{hours && <> · <span className="font-sans tabular-nums">{hours} (UK time)</span></>}
+              Halloran Appliance Repair, Stockport{hours && <> · {hours.split(/(\d{2}:\d{2})/g).map((part, i) => /^\d{2}:\d{2}$/.test(part) ? <span key={i} className="num">{part}</span> : part)} (UK time)</>}
               {info.whatsapp_number && ` · WhatsApp ${info.whatsapp_number}`}
             </p>
             <p className="mt-1 text-white">© 2026 Halloran Appliance Repair</p>

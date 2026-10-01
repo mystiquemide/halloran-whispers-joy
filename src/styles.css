@@ -105,6 +105,12 @@
   background-color: var(--how-panel);
 }
 
+.num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
 @utility text-display {
   font-family: var(--font-display);
   font-weight: 600;
