@@ -69,6 +69,7 @@ function BookPage() {
   const [videoFile, setVideoFile] = useState<File | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [videoError, setVideoError] = useState<string | null>(null);
+  const [plateError, setPlateError] = useState<string | null>(null);
 
   const [plateFile, setPlateFile] = useState<File | null>(null);
   const [plateUrl, setPlateUrl] = useState<string | null>(null);
@@ -319,7 +320,12 @@ function BookPage() {
                   className="hidden"
                   onChange={(e) => {
                     const f = e.target.files?.[0];
+                    e.target.value = "";
                     if (!f) return;
+                    if (f.type && !f.type.startsWith("video/")) {
+                      setVideoError("That file isn't a video. Record a short clip of the fault instead.");
+                      return;
+                    }
                     if (f.size > 50 * 1024 * 1024) {
                       setVideoError("That video is too large. Keep it under 50MB.");
                       return;
@@ -399,13 +405,20 @@ function BookPage() {
                   className="hidden"
                   onChange={(e) => {
                     const f = e.target.files?.[0];
+                    e.target.value = "";
                     if (!f) return;
+                    if (f.type && !f.type.startsWith("image/")) {
+                      setPlateError("That file isn't a photo. Take a photo of the rating plate instead.");
+                      return;
+                    }
+                    setPlateError(null);
                     setPlateFile(f);
                     setPlateUrl(URL.createObjectURL(f));
                     startUpload("plate", f, f.type || "image/jpeg");
                   }}
                 />
               </label>
+              {plateError && <p className="mt-3 text-[15px] text-baba-red">{plateError}</p>}
             ) : (
               <div className="mt-6 rounded-[32px] border border-divider bg-white p-4">
                 <img src={plateUrl} alt="Your rating plate photo" className="w-full rounded-2xl" />
