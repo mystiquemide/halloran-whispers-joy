@@ -47,6 +47,13 @@ function openDays(hours: LandingInfo["hours"]) {
 }
 
 const t = (s: string | null) => (s ? s.slice(0, 5) : "");
+const PRICE_ORDER = ["washing_machine", "dishwasher", "oven", "tumble_dryer"];
+const PRICE_LABELS: Record<string, string> = {
+  washing_machine: "Washing machine",
+  dishwasher: "Dishwasher",
+  oven: "Oven",
+  tumble_dryer: "Tumble dryer",
+};
 
 function hoursLine(hours: LandingInfo["hours"]) {
   const groups: { days: number[]; time: string }[] = [];
@@ -220,12 +227,11 @@ function Prices({ info }: { info: LandingInfo }) {
         <ul className="mt-6 max-w-[640px]">
           {info.diagnostic_price > 0 && <Row label="Diagnostic visit" price={`£${info.diagnostic_price}`} />}
           {[...info.prices].sort((a, b) => {
-            const order = ["washing_machine", "dishwasher", "oven", "tumble_dryer"];
-            const aIndex = order.indexOf(a.appliance);
-            const bIndex = order.indexOf(b.appliance);
-            return (aIndex < 0 ? order.length : aIndex) - (bIndex < 0 ? order.length : bIndex);
+            const aIndex = PRICE_ORDER.indexOf(a.appliance);
+            const bIndex = PRICE_ORDER.indexOf(b.appliance);
+            return (aIndex < 0 ? PRICE_ORDER.length : aIndex) - (bIndex < 0 ? PRICE_ORDER.length : bIndex);
           }).map((p) => (
-            <Row key={p.appliance} label={`${p.appliance.charAt(0).toUpperCase()}${p.appliance.slice(1)} repair`} price={`from £${p.from_price}`} />
+            <Row key={p.appliance} label={`${PRICE_LABELS[p.appliance] ?? p.appliance} repair`} price={`from £${p.from_price}`} />
           ))}
         </ul>
         <p className="mt-4 text-[16px] text-soft-ink">Parts are extra and Sam tells you the price before he fits them.</p>
