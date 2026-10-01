@@ -94,8 +94,9 @@ export const getUploadUrl = createServerFn({ method: "POST" })
     const { data: signed, error } = await admin.storage.from("intake").createSignedUploadUrl(path);
     if (error || !signed) throw new Error("Could not prepare the upload. Try again.");
 
-    const column = `${data.kind}_path`;
-    await admin.from("requests").update({ [column]: path }).eq("id", data.request_id);
+    const patch =
+      data.kind === "voice" ? { voice_path: path } : data.kind === "video" ? { video_path: path } : { plate_path: path };
+    await admin.from("requests").update(patch).eq("id", data.request_id);
 
     return { path, token: signed.token, signedUrl: signed.signedUrl };
   });
@@ -135,9 +136,9 @@ export const submitRequest = createServerFn({ method: "POST" })
       .limit(1)
       .single();
 
-    if (!data.postcode_unverified && data.lat != null && data.lng != null && settings) {
+    if (!data.postcode_unverified && data.lat != null && data.lng != null && settings && settings.base_lat != null && settings.base_lng != null) {
       const km = haversineKm(settings.base_lat, settings.base_lng, data.lat, data.lng);
-      if (km > settings.coverage_km) {
+      if (km > Number(settings.coverage_km)) {
         throw new Error("That's outside Sam's area.");
       }
     }
