@@ -60,8 +60,8 @@ const partsFmt = new Intl.DateTimeFormat("en-GB", {
 /** London wall-clock parts of a UTC instant. */
 export function londonParts(d: Date) {
   const p = Object.fromEntries(partsFmt.formatToParts(d).map((x) => [x.type, x.value]));
-  const y = Number(p.year), m = Number(p.month), day = Number(p.day);
-  return { y, m, d: day, minutes: Number(p.hour) * 60 + Number(p.minute), key: `${p.year}-${p.month}-${p.day}` };
+  const y = Number(p["year"]), m = Number(p["month"]), day = Number(p["day"]);
+  return { y, m, d: day, minutes: Number(p["hour"]) * 60 + Number(p["minute"]), key: `${p["year"]}-${p["month"]}-${p["day"]}` };
 }
 
 /** UTC instant for a London wall-clock date + minutes after midnight. */
