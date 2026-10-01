@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/owner")({
 function OwnerLayout() {
   const { isOwner } = Route.useRouteContext();
   const navigate = useNavigate();
-  const isLogin = typeof window !== "undefined" && window.location.pathname === "/owner/login";
+  const isLogin = useRouterState({ select: (s) => s.location.pathname }) === "/owner/login";
   if (isOwner || isLogin) return <Outlet />;
   return (
     <Container>
