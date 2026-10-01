@@ -13,6 +13,8 @@ export const Route = createFileRoute("/book/")({
       { name: "description", content: "Book a washer, dishwasher or oven repair in Stockport with a voice note and a photo. Sam turns up with the right part." },
       { property: "og:title", content: "Book a repair | Halloran Appliance Repair" },
       { property: "og:description", content: "Book a washer, dishwasher or oven repair in Stockport with a voice note and a photo. Sam turns up with the right part." },
+      { property: "og:image", content: "https://id-preview--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
+      { name: "twitter:image", content: "https://id-preview--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
     ],
   }),
   component: BookPage,
