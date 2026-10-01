@@ -5,6 +5,9 @@ import { toast } from "sonner";
 import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { approveRequest, declineRequest, getRequestDetail, listRequests, ownerSlots } from "@/lib/owner.functions";
+import { northLine } from "@/lib/parts-wording";
+
+const timeOnly = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 export const Route = createFileRoute("/owner/")({
   head: () => ({
