@@ -50,9 +50,9 @@ function downloadIcs(s: S) {
     `DTSTAMP:${icsDate(new Date().toISOString())}`,
     `DTSTART:${icsDate(s.start)}`,
     `DTEND:${icsDate(s.end)}`,
-    `SUMMARY:${esc(`${s.owner} from ${s.business}: ${s.appliance ?? "appliance"} repair`)}`,
+    `SUMMARY:${esc(`${s.owner} from ${s.business}: ${(s.appliance ?? "appliance").replace(/_/g, " ")} repair`)}`,
     s.postcode ? `LOCATION:${esc(s.postcode)}` : "",
-    `DESCRIPTION:${esc(`${s.owner} is coming to fix your ${s.appliance ?? "appliance"}.`)}`,
+    `DESCRIPTION:${esc(`${s.owner} is coming to fix your ${(s.appliance ?? "appliance").replace(/_/g, " ")}.`)}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ].filter(Boolean);
@@ -160,7 +160,7 @@ function StatusPage() {
         <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
           <div>
             <dt className="text-muted-foreground">Appliance</dt>
-            <dd className="font-medium capitalize">{s.appliance ?? "Not known yet"}</dd>
+            <dd className="font-medium capitalize">{s.appliance ? s.appliance.replace(/_/g, " ") : "Not known yet"}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">Job length</dt>
