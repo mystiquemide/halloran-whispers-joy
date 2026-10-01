@@ -155,7 +155,7 @@ export const getRequestDetail = createServerFn({ method: "POST" })
     };
     const [videoUrl, plateUrl, voiceUrl] = await Promise.all([sign(r.video_path), sign(r.plate_path), sign(r.voice_path)]);
 
-    const { input } = await buildInput(r.id, null);
+    const { input, isNorth } = await buildInput(r.id, null);
     const start = booking?.start_at ?? r.requested_start;
     let driveMinutes: number | null = null;
     let driveFrom: "base" | "previous job" = "base";
@@ -188,6 +188,7 @@ export const getRequestDetail = createServerFn({ method: "POST" })
       driveMinutes,
       driveFrom,
       jobMinutes: input.jobMinutes,
+      northCutoff: isNorth ? input.northCutoff : null,
       read: read
         ? {
             transcript: read.transcript as string | null,
