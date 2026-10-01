@@ -22,8 +22,11 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://project--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
-      { name: "twitter:image", content: "https://project--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
+      { property: "og:url", content: "https://halloran-whispers-joy.lovable.app/" },
+      { property: "og:image", content: "https://halloran-whispers-joy.lovable.app/images/og.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://halloran-whispers-joy.lovable.app/images/og.jpg" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(landingQuery),
@@ -44,6 +47,7 @@ function openDays(hours: LandingInfo["hours"]) {
 }
 
 const t = (s: string | null) => (s ? s.slice(0, 5) : "");
+const PRICE_ORDER = ["Washing machine", "Dishwasher", "Oven", "Tumble dryer"];
 
 function hoursLine(hours: LandingInfo["hours"]) {
   const groups: { days: number[]; time: string }[] = [];
@@ -161,14 +165,14 @@ function How() {
   return (
     <section id="how" className="scroll-mt-4 bg-baba-red py-10 md:py-14">
       <Container>
-        <div className="grid gap-8 rounded-[32px] bg-signal-red p-6 md:grid-cols-2 md:p-10">
+        <div className="grid gap-8 rounded-[32px] bg-how-panel p-6 md:grid-cols-2 md:p-10">
           <div>
             <h2 className="text-section text-white">How it works</h2>
             <ol className="mt-6">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="border-t border-white/20 last:border-b">
                   <button type="button" onClick={() => setActive(i)} aria-pressed={active === i} className={`flex w-full gap-4 border-l-4 py-5 pl-3 text-left ${active === i ? "border-white" : "border-transparent"}`}>
-                    <span className="font-mono text-[15px] text-white">0{i + 1}</span>
+                    <span className="tabular-nums text-[15px] text-white">0{i + 1}</span>
                     <span>
                       <span className="block text-[19px] font-semibold text-white">{s.title}</span>
                       <span className="mt-1 block text-[16px] text-white">{s.body}</span>
@@ -216,8 +220,8 @@ function Prices({ info }: { info: LandingInfo }) {
         <h2 className="text-section">Prices</h2>
         <ul className="mt-6 max-w-[640px]">
           {info.diagnostic_price > 0 && <Row label="Diagnostic visit" price={`£${info.diagnostic_price}`} />}
-          {info.prices.map((p) => (
-            <Row key={p.appliance} label={`${p.appliance.charAt(0).toUpperCase()}${p.appliance.slice(1)} repair`} price={`from £${p.from_price}`} />
+          {PRICE_ORDER.map((key) => info.prices.find((p) => p.appliance === key)).filter((p) => p !== undefined).map((p) => (
+            <Row key={p.appliance} label={`${p.appliance} repair`} price={`from £${p.from_price}`} />
           ))}
         </ul>
         <p className="mt-4 text-[16px] text-soft-ink">Parts are extra and Sam tells you the price before he fits them.</p>

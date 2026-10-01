@@ -13,8 +13,13 @@ export const Route = createFileRoute("/book/")({
       { name: "description", content: "Book a washer, dishwasher or oven repair in Stockport with a voice note and a photo. Sam turns up with the right part." },
       { property: "og:title", content: "Book a repair | Halloran Appliance Repair" },
       { property: "og:description", content: "Book a washer, dishwasher or oven repair in Stockport with a voice note and a photo. Sam turns up with the right part." },
-      { property: "og:image", content: "https://project--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
-      { name: "twitter:image", content: "https://project--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://halloran-whispers-joy.lovable.app/book" },
+      { property: "og:image", content: "https://halloran-whispers-joy.lovable.app/images/og.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://halloran-whispers-joy.lovable.app/images/og.jpg" },
     ],
   }),
   component: BookPage,
@@ -608,7 +613,7 @@ function VoiceRecorder({ onRecorded, onDenied }: { onRecorded: (blob: Blob) => v
       >
         {recording ? "Recording… let go to stop" : "Hold to record"}
       </button>
-      {recording && <p className="font-mono text-[15px] text-ink">0:{String(seconds).padStart(2, "0")} / 1:00</p>}
+      {recording && <p className="tabular-nums text-[15px] text-ink">0:{String(seconds).padStart(2, "0")} / 1:00</p>}
       {!recording && <p className="text-[13px] text-warm-gray">Up to 60 seconds.</p>}
     </div>
   );

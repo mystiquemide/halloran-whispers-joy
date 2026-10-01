@@ -376,10 +376,10 @@ function HourRow({ weekday, initial }: { weekday: number; initial: Hour }) {
         </label>
         {row.is_working ? (
           <div className="flex items-center gap-2">
-            <Input aria-label={`${DAYS[weekday]} start`} type="time" className="w-28 font-mono" value={row.start_time}
+            <Input aria-label={`${DAYS[weekday]} start`} type="time" className="w-28 tabular-nums" value={row.start_time}
               onChange={(e) => setRow({ ...row, start_time: e.target.value })} onBlur={() => persist(row)} />
             <span>to</span>
-            <Input aria-label={`${DAYS[weekday]} end`} type="time" className="w-28 font-mono" value={row.end_time}
+            <Input aria-label={`${DAYS[weekday]} end`} type="time" className="w-28 tabular-nums" value={row.end_time}
               onChange={(e) => setRow({ ...row, end_time: e.target.value })} onBlur={() => persist(row)} />
           </div>
         ) : (
@@ -429,7 +429,7 @@ function BlockedCard({ initial }: { initial: Blocked[] }) {
             <li key={b.id} className="flex items-center justify-between gap-3 rounded-[12px] border border-border px-4 py-2">
               <span>
                 <span className="font-semibold">{b.label}</span>, {DAYS[b.weekday]}{" "}
-                <span className="font-mono">{hhmm(b.start_time)} to {hhmm(b.end_time)}</span> UK time
+                <span className="tabular-nums">{hhmm(b.start_time)} to {hhmm(b.end_time)}</span> UK time
               </span>
               <Button variant="outline" size="sm" onClick={() => remove(b.id)}>Remove</Button>
             </li>
@@ -442,8 +442,8 @@ function BlockedCard({ initial }: { initial: Blocked[] }) {
           {DAY_ORDER.map((d) => <option key={d} value={d}>{DAYS[d]}</option>)}
         </select>
         <Input aria-label="Label" placeholder="Label, like Parts run" value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} />
-        <Input aria-label="Start" type="time" className="font-mono" value={draft.start_time} onChange={(e) => setDraft({ ...draft, start_time: e.target.value })} />
-        <Input aria-label="End" type="time" className="font-mono" value={draft.end_time} onChange={(e) => setDraft({ ...draft, end_time: e.target.value })} />
+        <Input aria-label="Start" type="time" className="tabular-nums" value={draft.start_time} onChange={(e) => setDraft({ ...draft, start_time: e.target.value })} />
+        <Input aria-label="End" type="time" className="tabular-nums" value={draft.end_time} onChange={(e) => setDraft({ ...draft, end_time: e.target.value })} />
       </div>
       <div className="flex items-center gap-3">
         <Button onClick={add}>Add blocked window</Button>
@@ -490,7 +490,7 @@ function AreaCard({ initial, cutoff }: { initial: string[]; cutoff: string }) {
         <ul className="flex flex-wrap gap-2">
           {list.map((d) => (
             <li key={d} className="flex items-center gap-2 rounded-full border border-border py-1 pl-3 pr-1">
-              <span className="font-mono">{d}</span>
+              <span className="tabular-nums">{d}</span>
               <Button variant="outline" size="sm" className="h-7 rounded-full px-2" aria-label={`Remove ${d}`} onClick={() => remove(d)}>
                 Remove
               </Button>
@@ -499,7 +499,7 @@ function AreaCard({ initial, cutoff }: { initial: string[]; cutoff: string }) {
         </ul>
       )}
       <div className="flex items-center gap-2">
-        <Input aria-label="Add district" placeholder="M8" className="w-28 font-mono" value={draft}
+        <Input aria-label="Add district" placeholder="M8" className="w-28 tabular-nums" value={draft}
           onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
         <Button onClick={add}>Add</Button>
         <SavedLabel show={saved} />
@@ -508,7 +508,6 @@ function AreaCard({ initial, cutoff }: { initial: string[]; cutoff: string }) {
       <AutoField
         label="North of the M60 jobs finish by (UK time)"
         type="time"
-        mono
         initial={hhmm(cutoff)}
         save={(v) => (v ? updateSettings({ north_cutoff_time: v }) : Promise.resolve("Set a cutoff time"))}
       />
