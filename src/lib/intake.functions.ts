@@ -51,9 +51,10 @@ export const createRequest = createServerFn({ method: "POST" }).handler(async ()
   return {
     id: data.id as string,
     public_token: data.public_token as string,
-    coverage: settings
-      ? { base_lat: settings.base_lat as number, base_lng: settings.base_lng as number, coverage_km: settings.coverage_km as number }
-      : null,
+    coverage:
+      settings && settings.base_lat != null && settings.base_lng != null
+        ? { base_lat: settings.base_lat, base_lng: settings.base_lng, coverage_km: Number(settings.coverage_km) }
+        : null,
   };
 });
 

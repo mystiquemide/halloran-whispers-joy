@@ -107,7 +107,7 @@ function BookPage() {
         });
         await new Promise<void>((resolve, reject) => {
           const xhr = new XMLHttpRequest();
-          const url = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/upload/sign/intake/${path}?token=${encodeURIComponent(token)}`;
+          const url = `${import.meta.env["VITE_SUPABASE_URL"]}/storage/v1/object/upload/sign/intake/${path}?token=${encodeURIComponent(token)}`;
           xhr.open("PUT", url);
           xhr.setRequestHeader("content-type", contentType);
           xhr.upload.onprogress = (ev) => {
