@@ -21,8 +21,18 @@ export const Route = createFileRoute("/owner/")({
   component: Inbox,
 });
 
-type List = Awaited<ReturnType<typeof listRequests>>;
-type Row = List["rows"][number];
+type Row = {
+  id: string;
+  status: "requested" | "approved" | "declined";
+  name: string | null;
+  area: string | null;
+  appliance: string | null;
+  confidence: "high" | "low" | null;
+  start: string | null;
+  end: string | null;
+  created_at: string;
+};
+type List = { nextToday: { start: string; area: string | null } | null; rows: Row[] };
 type Detail = Awaited<ReturnType<typeof getRequestDetail>>;
 type Part = NonNullable<Detail["read"]>["parts"][number];
 
@@ -71,7 +81,7 @@ function Inbox() {
   const load = useCallback(async () => {
     setErr(null);
     try {
-      setList(await fetchList());
+      setList((await fetchList()) as List);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Could not load requests.");
     }
