@@ -19,6 +19,7 @@ import { Route as OwnerLoginRouteImport } from './routes/owner.login'
 import { Route as OwnerSettingsRouteImport } from './routes/owner.settings'
 import { Route as OwnerTodayRouteImport } from './routes/owner.today'
 import { Route as RIdRouteImport } from './routes/r.$id'
+import { Route as ApiPublicCronSendRemindersRouteImport } from './routes/api/public/cron/send-reminders'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -71,6 +72,12 @@ const RIdRoute = RIdRouteImport.update({
   path: '/r/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronSendRemindersRoute =
+  ApiPublicCronSendRemindersRouteImport.update({
+    id: '/api/public/cron/send-reminders',
+    path: '/api/public/cron/send-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/r/$id': typeof RIdRoute
   '/book/': typeof BookIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/api/public/cron/send-reminders': typeof ApiPublicCronSendRemindersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +109,7 @@ export interface FileRoutesByTo {
   '/r/$id': typeof RIdRoute
   '/book': typeof BookIndexRoute
   '/owner': typeof OwnerIndexRoute
+  '/api/public/cron/send-reminders': typeof ApiPublicCronSendRemindersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -115,6 +124,7 @@ export interface FileRoutesById {
   '/r/$id': typeof RIdRoute
   '/book/': typeof BookIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/api/public/cron/send-reminders': typeof ApiPublicCronSendRemindersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/r/$id'
     | '/book/'
     | '/owner/'
+    | '/api/public/cron/send-reminders'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/r/$id'
     | '/book'
     | '/owner'
+    | '/api/public/cron/send-reminders'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -155,6 +167,7 @@ export interface FileRouteTypes {
     | '/r/$id'
     | '/book/'
     | '/owner/'
+    | '/api/public/cron/send-reminders'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -165,6 +178,7 @@ export interface RootRouteChildren {
   BookSlotsRoute: typeof BookSlotsRoute
   RIdRoute: typeof RIdRoute
   BookIndexRoute: typeof BookIndexRoute
+  ApiPublicCronSendRemindersRoute: typeof ApiPublicCronSendRemindersRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -240,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/send-reminders': {
+      id: '/api/public/cron/send-reminders'
+      path: '/api/public/cron/send-reminders'
+      fullPath: '/api/public/cron/send-reminders'
+      preLoaderRoute: typeof ApiPublicCronSendRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -273,6 +294,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookSlotsRoute: BookSlotsRoute,
   RIdRoute: RIdRoute,
   BookIndexRoute: BookIndexRoute,
+  ApiPublicCronSendRemindersRoute: ApiPublicCronSendRemindersRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
