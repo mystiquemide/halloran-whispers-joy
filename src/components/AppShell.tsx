@@ -8,7 +8,7 @@ export function Container({ children }: { children: ReactNode }) {
   return <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">{children}</div>;
 }
 
-function PublicHeader({ showBook }: { showBook: boolean }) {
+function PublicHeader({ showBook, isHome }: { showBook: boolean; isHome: boolean }) {
   return (
     <header className="h-[73px] border-b border-divider bg-cream">
       <Container>
@@ -16,11 +16,20 @@ function PublicHeader({ showBook }: { showBook: boolean }) {
           <Link to="/" aria-label="Halloran home">
             <HalloranLogo />
           </Link>
-          {showBook && (
-            <Button asChild>
-              <Link to="/book">Book a repair</Link>
-            </Button>
-          )}
+          <div className="flex items-center gap-6">
+            {isHome && (
+              <nav className="hidden items-center gap-6 md:flex">
+                <a href="#how" className="text-[15px] font-medium text-soft-ink hover:text-ink">How it works</a>
+                <a href="#prices" className="text-[15px] font-medium text-soft-ink hover:text-ink">Prices</a>
+                <a href="#faq" className="text-[15px] font-medium text-soft-ink hover:text-ink">FAQ</a>
+              </nav>
+            )}
+            {showBook && (
+              <Button asChild>
+                <Link to="/book">Book a repair</Link>
+              </Button>
+            )}
+          </div>
         </div>
       </Container>
     </header>
@@ -77,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const hideBook = pathname.startsWith("/book") || pathname.startsWith("/r/");
   return (
     <div className="min-h-screen bg-cream text-ink">
-      {isOwner ? <OwnerHeader /> : <PublicHeader showBook={!hideBook} />}
+      {isOwner ? <OwnerHeader /> : <PublicHeader showBook={!hideBook} isHome={pathname === "/"} />}
       <main>{children}</main>
     </div>
   );
