@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as BookIndexRouteImport } from './routes/book.index'
 import { Route as BookReadRouteImport } from './routes/book.read'
 import { Route as BookSlotsRouteImport } from './routes/book.slots'
@@ -22,6 +23,11 @@ import { Route as RIdRouteImport } from './routes/r.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookIndexRoute = BookIndexRouteImport.update({
@@ -40,24 +46,24 @@ const BookSlotsRoute = BookSlotsRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const OwnerIndexRoute = OwnerIndexRouteImport.update({
-  id: '/owner/',
-  path: '/owner/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => OwnerRoute,
 } as any)
 const OwnerLoginRoute = OwnerLoginRouteImport.update({
-  id: '/owner/login',
-  path: '/owner/login',
-  getParentRoute: () => rootRouteImport,
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => OwnerRoute,
 } as any)
 const OwnerSettingsRoute = OwnerSettingsRouteImport.update({
-  id: '/owner/settings',
-  path: '/owner/settings',
-  getParentRoute: () => rootRouteImport,
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => OwnerRoute,
 } as any)
 const OwnerTodayRoute = OwnerTodayRouteImport.update({
-  id: '/owner/today',
-  path: '/owner/today',
-  getParentRoute: () => rootRouteImport,
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => OwnerRoute,
 } as any)
 const RIdRoute = RIdRouteImport.update({
   id: '/r/$id',
@@ -67,6 +73,7 @@ const RIdRoute = RIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/owner': typeof OwnerRouteWithChildren
   '/book/read': typeof BookReadRoute
   '/book/slots': typeof BookSlotsRoute
   '/owner/login': typeof OwnerLoginRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/owner': typeof OwnerRouteWithChildren
   '/book/read': typeof BookReadRoute
   '/book/slots': typeof BookSlotsRoute
   '/owner/login': typeof OwnerLoginRoute
@@ -103,6 +111,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/owner'
     | '/book/read'
     | '/book/slots'
     | '/owner/login'
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/owner'
     | '/book/read'
     | '/book/slots'
     | '/owner/login'
@@ -137,14 +147,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OwnerRoute: typeof OwnerRouteWithChildren
   BookReadRoute: typeof BookReadRoute
   BookSlotsRoute: typeof BookSlotsRoute
-  OwnerLoginRoute: typeof OwnerLoginRoute
-  OwnerSettingsRoute: typeof OwnerSettingsRoute
-  OwnerTodayRoute: typeof OwnerTodayRoute
   RIdRoute: typeof RIdRoute
   BookIndexRoute: typeof BookIndexRoute
-  OwnerIndexRoute: typeof OwnerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -154,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/book/': {
@@ -179,31 +193,31 @@ declare module '@tanstack/react-router' {
     }
     '/owner/': {
       id: '/owner/'
-      path: '/owner'
+      path: '/'
       fullPath: '/owner/'
       preLoaderRoute: typeof OwnerIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OwnerRoute
     }
     '/owner/login': {
       id: '/owner/login'
-      path: '/owner/login'
+      path: '/login'
       fullPath: '/owner/login'
       preLoaderRoute: typeof OwnerLoginRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OwnerRoute
     }
     '/owner/settings': {
       id: '/owner/settings'
-      path: '/owner/settings'
+      path: '/settings'
       fullPath: '/owner/settings'
       preLoaderRoute: typeof OwnerSettingsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OwnerRoute
     }
     '/owner/today': {
       id: '/owner/today'
-      path: '/owner/today'
+      path: '/today'
       fullPath: '/owner/today'
       preLoaderRoute: typeof OwnerTodayRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OwnerRoute
     }
     '/r/$id': {
       id: '/r/$id'
@@ -215,16 +229,29 @@ declare module '@tanstack/react-router' {
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  BookReadRoute: BookReadRoute,
-  BookSlotsRoute: BookSlotsRoute,
+interface OwnerRouteChildren {
+  OwnerLoginRoute: typeof OwnerLoginRoute
+  OwnerSettingsRoute: typeof OwnerSettingsRoute
+  OwnerTodayRoute: typeof OwnerTodayRoute
+  OwnerIndexRoute: typeof OwnerIndexRoute
+}
+
+const OwnerRouteChildren: OwnerRouteChildren = {
   OwnerLoginRoute: OwnerLoginRoute,
   OwnerSettingsRoute: OwnerSettingsRoute,
   OwnerTodayRoute: OwnerTodayRoute,
+  OwnerIndexRoute: OwnerIndexRoute,
+}
+
+const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  OwnerRoute: OwnerRouteWithChildren,
+  BookReadRoute: BookReadRoute,
+  BookSlotsRoute: BookSlotsRoute,
   RIdRoute: RIdRoute,
   BookIndexRoute: BookIndexRoute,
-  OwnerIndexRoute: OwnerIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,4 +1,5 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 import type { ReactNode } from "react";
 import { HalloranLogo } from "./HalloranLogo";
 import { Button } from "./ui/button";
@@ -33,6 +34,7 @@ const ownerLinks = [
 ] as const;
 
 function OwnerHeader() {
+  const navigate = useNavigate();
   return (
     <header className="h-[73px] border-b border-divider bg-cream">
       <Container>
@@ -40,7 +42,7 @@ function OwnerHeader() {
           <Link to="/owner" aria-label="Halloran requests">
             <HalloranLogo />
           </Link>
-          <nav className="flex items-center gap-5">
+          <nav className="flex items-center gap-3 sm:gap-5">
             {ownerLinks.map((l) => (
               <Link
                 key={l.to}
@@ -52,6 +54,16 @@ function OwnerHeader() {
                 {l.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={async () => {
+                await supabase.auth.signOut();
+                navigate({ to: "/owner/login" });
+              }}
+              className="py-1 text-[15px] font-medium text-warm-gray"
+            >
+              Sign out
+            </button>
           </nav>
         </div>
       </Container>
