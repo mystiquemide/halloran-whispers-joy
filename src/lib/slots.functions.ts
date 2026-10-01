@@ -33,7 +33,7 @@ export async function buildInput(request_id: string, public_token: string | null
       .maybeSingle(),
   ]);
   const settings = settingsRes.data;
-  if (!settings || settings.base_lat == null || settings.base_lng == null) throw new Error("Sam's diary isn't set up yet. Please call him.");
+  if (!settings || settings.base_lat == null || settings.base_lng == null) throw new Error("Sam's diary isn't open for bookings yet. Message him on WhatsApp instead.");
 
   const read = readRes.data;
   const diagnostic = !read || read.confidence !== "high" || !read.job_minutes;
@@ -139,7 +139,7 @@ export const requestSlotFn = createServerFn({ method: "POST" })
       p_start: match.start.toISOString(),
       p_end: match.end.toISOString(),
     });
-    if (error) throw new Error("Could not save your time. Please try again.");
+    if (error) throw new Error("We couldn't save that time. Pick it again.");
     if (res === "taken") return { result: "taken" as const };
     return { result: "ok" as const, public_token: req.public_token as string };
   });

@@ -96,10 +96,10 @@ function Hero({ info }: { info: LandingInfo }) {
             ? "That's outside Sam's area."
             : r.kind === "invalid"
               ? "That postcode doesn't look right."
-              : "Couldn't check that just now. Try again in a minute.",
+              : "We couldn't check that just now. Try again in a minute.",
       );
     } catch {
-      setResult("Couldn't check that just now. Try again in a minute.");
+      setResult("We couldn't check that just now. Try again in a minute.");
     } finally {
       setBusy(false);
     }

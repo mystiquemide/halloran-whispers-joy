@@ -55,7 +55,7 @@ function SlotsPage() {
       setData(d);
       setPicked(d.slots[0]?.start ?? null);
     } catch (e) {
-      setLoadError(e instanceof Error ? e.message : "Could not load times. Please try again.");
+      setLoadError(e instanceof Error ? e.message : "We couldn't load Sam's times. Refresh to try again.");
     }
   }, [session, navigate]);
 
@@ -77,7 +77,7 @@ function SlotsPage() {
       }
       navigate({ to: "/r/$id", params: { id: res.public_token } });
     } catch (e) {
-      setSendError(e instanceof Error ? e.message : "Could not send your request. Please try again.");
+      setSendError(e instanceof Error ? e.message : "We couldn't send your request. Tap it again.");
       setSending(false);
     }
   }

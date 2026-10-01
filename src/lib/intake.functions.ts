@@ -40,7 +40,7 @@ export const createRequest = createServerFn({ method: "POST" }).handler(async ()
     .insert({})
     .select("id, public_token")
     .single();
-  if (error || !data) throw new Error("Could not start your booking. Please try again.");
+  if (error || !data) throw new Error("We couldn't start your booking. Check your signal and try again.");
 
   const { data: settings } = await admin
     .from("settings")
@@ -127,7 +127,7 @@ export const submitRequest = createServerFn({ method: "POST" })
       .eq("mobile", data.mobile)
       .gte("created_at", since);
     if ((count ?? 0) >= 5) {
-      throw new Error("This number has already sent 5 requests today. Please call Sam instead.");
+      throw new Error("This number has sent 5 requests today, which is the limit. Try again tomorrow, or message Sam on WhatsApp.");
     }
 
     const { data: settings } = await admin
@@ -158,7 +158,7 @@ export const submitRequest = createServerFn({ method: "POST" })
         access_notes: data.access_notes,
       })
       .eq("id", data.request_id);
-    if (error) throw new Error("Could not save your details. Please try again.");
+    if (error) throw new Error("We couldn't save your details. Check your signal and tap again.");
 
     return { ok: true };
   });

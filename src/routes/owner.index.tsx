@@ -83,7 +83,7 @@ function Inbox() {
     try {
       setList((await fetchList()) as List);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not load requests.");
+      setErr(e instanceof Error ? e.message : "Couldn't load your requests. Refresh to try again.");
     }
   }, [fetchList]);
   useEffect(() => {
@@ -238,7 +238,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       setLen(x.booking?.job_minutes ?? x.jobMinutes);
       setParts(x.read?.parts ?? []);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not load this request.");
+      setErr(e instanceof Error ? e.message : "Couldn't load this request. Close it and open it again.");
     }
   }, [fetchDetail, id]);
   useEffect(() => {
@@ -275,7 +275,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       onChanged();
     } catch (e) {
       tab?.close();
-      setActionErr(e instanceof Error ? e.message : "Could not approve. Please try again.");
+      setActionErr(e instanceof Error ? e.message : "Couldn't approve that one. Tap Approve again.");
     } finally {
       setBusy(false);
     }
@@ -291,7 +291,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       await load();
       onChanged();
     } catch (e) {
-      setActionErr(e instanceof Error ? e.message : "Could not decline. Please try again.");
+      setActionErr(e instanceof Error ? e.message : "Couldn't decline that one. Tap Decline again.");
     } finally {
       setBusy(false);
     }

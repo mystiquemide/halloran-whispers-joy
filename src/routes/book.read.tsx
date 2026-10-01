@@ -117,7 +117,7 @@ function ReadPage() {
       setPhase("done");
     } catch (e) {
       if (runId.current !== my) return;
-      setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setError(e instanceof Error ? e.message : "That didn't work. Check your signal and try again.");
       setPhase("error");
     } finally {
       clearTimeout(timer);

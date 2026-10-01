@@ -238,7 +238,7 @@ function BookPage() {
       });
       navigate({ to: "/book/read", search: { fresh: true } });
     } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setSubmitError(e instanceof Error ? e.message : "That didn't work. Check your signal and try again.");
       setSubmitting(false);
     }
   }
