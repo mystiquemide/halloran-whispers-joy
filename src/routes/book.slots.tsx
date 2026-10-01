@@ -166,7 +166,7 @@ function SlotsPage() {
                       >
                         <span className="flex w-full flex-wrap items-baseline justify-between gap-2">
                           <span className="text-[17px] font-semibold text-ink">{dayFmt.format(new Date(s.start))}</span>
-                          <span className="font-mono text-[16px] text-ink">
+                          <span className="tabular-nums text-[16px] text-ink">
                             {timeFmt.format(new Date(s.start))} to {timeFmt.format(new Date(s.end))}
                           </span>
                         </span>

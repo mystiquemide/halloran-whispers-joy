@@ -74,6 +74,7 @@
   --warm-gray: #645953;
   --divider: #ede7e2;
   --blush: #f8e2db;
+  --how-panel: rgba(42, 29, 24, 0.18);
 
   --background: var(--cream);
   --foreground: var(--ink);
@@ -98,6 +99,10 @@
 
 @utility bg-baba-field {
   background: radial-gradient(140% 120% at 15% 0%, #d0302a 0%, #bc2823 60%);
+}
+
+@utility bg-how-panel {
+  background-color: var(--how-panel);
 }
 
 @utility text-display {
@@ -154,8 +159,12 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
     font-size: 16px;
     line-height: 1.5;
+  }
+  .font-mono {
+    font-feature-settings: "zero" 0;
   }
   :focus-visible {
     outline: 2px solid var(--ink);

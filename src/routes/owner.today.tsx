@@ -156,7 +156,7 @@ function Today() {
             <div className="relative mt-6" style={{ height: (day.dayEnd - day.dayStart) * PX }}>
               {Array.from({ length: (day.dayEnd - day.dayStart) / 60 + 1 }, (_, i) => day.dayStart + i * 60).map((m) => (
                 <div key={m} className="absolute inset-x-0 flex items-start gap-2" style={{ top: (m - day.dayStart) * PX }}>
-                  <span className="-mt-2 w-12 shrink-0 font-mono text-xs text-muted-foreground">{hhmm(m)}</span>
+                  <span className="-mt-2 w-12 shrink-0 tabular-nums text-xs text-muted-foreground">{hhmm(m)}</span>
                   <span className="mt-0 h-px flex-1 bg-border" />
                 </div>
               ))}
@@ -167,7 +167,7 @@ function Today() {
                   className="absolute left-14 right-0 flex items-center rounded-2xl border border-dashed border-border bg-muted/70 px-4 text-sm text-muted-foreground"
                   style={{ top: (b.startMin - day.dayStart) * PX, height: (b.endMin - b.startMin) * PX }}
                 >
-                  {b.label} <span className="ml-2 font-mono">{b.start} to {b.end}</span>
+                  {b.label} <span className="ml-2 tabular-nums">{b.start} to {b.end}</span>
                 </div>
               ))}
 
@@ -189,13 +189,13 @@ function Today() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-sm text-foreground">
-                          <span className="font-mono font-semibold">{j.start}</span> <span className="font-semibold">{j.name}</span> · {j.area} · {j.appliance}
+                          <span className="tabular-nums font-semibold">{j.start}</span> <span className="font-semibold">{j.name}</span> · {j.area} · {j.appliance}
                         </p>
                         <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <span className={`rounded-full px-2 py-0.5 ${j.parts === "on_van" ? "bg-secondary text-secondary-foreground" : "bg-accent text-accent-foreground"}`}>
                             {j.parts === "on_van" ? "Parts on van" : "Part ordered"}
                           </span>
-                          <span className="font-mono">{j.minutes} min</span>
+                          <span className="tabular-nums">{j.minutes} min</span>
                           {j.late && <span>Told {j.late} min late</span>}
                         </p>
                       </div>
@@ -231,7 +231,7 @@ function Today() {
                   {day.tomorrow.map((t) => (
                     <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
                       <div>
-                        <p className="text-foreground"><span className="font-mono">{t.time}</span> {t.name} · {t.appliance}</p>
+                        <p className="text-foreground"><span className="tabular-nums">{t.time}</span> {t.name} · {t.appliance}</p>
                         <p className="text-xs text-muted-foreground">{t.emailSent ? "Email reminder sent" : "Email reminder not sent"}</p>
                       </div>
                       {t.waSent ? (
