@@ -175,17 +175,40 @@ function Inbox() {
       </div>
 
       {openId && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-cream md:hidden" role="dialog" aria-modal="true">
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-divider bg-cream px-4 py-3">
-            <span className="text-[17px] font-semibold">Request</span>
-            <Button variant="outline" size="sm" onClick={() => setOpenId(null)}>Close</Button>
-          </div>
-          <div className="p-4 pb-24">
-            <DetailPane key={openId} id={openId} onChanged={load} />
-          </div>
-        </div>
+        <MobileSheet onClose={() => setOpenId(null)}>
+          <DetailPane key={openId} id={openId} onChanged={load} />
+        </MobileSheet>
       )}
     </Container>
+  );
+}
+
+function MobileSheet({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const prev = document.activeElement as HTMLElement | null;
+    ref.current?.querySelector<HTMLElement>("button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab" || !ref.current) return;
+      const f = [...ref.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,textarea,select,video,[tabindex]:not([tabindex="-1"])')];
+      if (!f.length) return;
+      const first = f[0]!, last = f[f.length - 1]!;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("keydown", onKey); prev?.focus(); };
+  }, [onClose]);
+  return (
+    <div ref={ref} className="fixed inset-0 z-50 overflow-y-auto bg-cream md:hidden" role="dialog" aria-modal="true" aria-label="Request details">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-divider bg-cream px-4 py-3">
+        <span className="text-[17px] font-semibold">Request</span>
+        <Button variant="outline" size="sm" onClick={onClose}>Close</Button>
+      </div>
+      <div className="p-4 pb-24">{children}</div>
+    </div>
   );
 }
 

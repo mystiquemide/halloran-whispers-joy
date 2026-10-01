@@ -22,6 +22,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://id-preview--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
+      { name: "twitter:image", content: "https://id-preview--e6e7fa7b-59f5-46ab-951b-0fc8e213042b.lovable.app/images/hero.webp" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(landingQuery),
@@ -108,9 +110,9 @@ function Hero({ info }: { info: LandingInfo }) {
       <Container>
         <div className="grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
           <div>
-            <p className="text-[13px] font-semibold tracking-[0.12em] text-white/80">STOCKPORT AND SOUTH MANCHESTER</p>
+            <p className="text-[13px] font-semibold tracking-[0.12em] text-white">STOCKPORT AND SOUTH MANCHESTER</p>
             <h1 className="text-display mt-4 text-white">Fixed on the first visit</h1>
-            <p className="mt-5 max-w-[460px] text-[18px] leading-relaxed text-white/92">
+            <p className="mt-5 max-w-[460px] text-[18px] leading-relaxed text-white">
               Send a voice note, a short video and a photo of the rating plate. Sam turns up with the right part.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -123,7 +125,7 @@ function Hero({ info }: { info: LandingInfo }) {
             </div>
             {open && (
               <form onSubmit={check} className="mt-5 max-w-[420px]">
-                <label htmlFor="pc" className="text-[14px] text-white/92">Your postcode</label>
+                <label htmlFor="pc" className="text-[14px] text-white">Your postcode</label>
                 <div className="mt-2 flex gap-2">
                   <Input id="pc" value={pc} onChange={(e) => setPc(e.target.value.toUpperCase())} placeholder="SK4 1AA" autoComplete="postal-code" className="bg-white text-ink" />
                   <Button type="submit" variant="light" disabled={busy}>{busy ? "Checking" : "Check"}</Button>
@@ -134,9 +136,10 @@ function Hero({ info }: { info: LandingInfo }) {
           </div>
           <div className="relative overflow-hidden rounded-[32px]">
             <img src="/images/hero.webp" alt="Sam repairing a washing machine in a customer's kitchen" className="aspect-[4/3] w-full object-cover" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent" />
             <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2">
               {["Washers, dishwashers, ovens", info.diagnostic_price ? `£${info.diagnostic_price} diagnostic` : null, days].filter(Boolean).map((p) => (
-                <span key={p} className="rounded-full bg-white/12 px-3 py-1.5 text-[14px] text-white/92 backdrop-blur">{p}</span>
+                <span key={p} className="rounded-full bg-white/12 px-3 py-1.5 text-[14px] text-white backdrop-blur">{p}</span>
               ))}
             </div>
           </div>
@@ -164,11 +167,11 @@ function How() {
             <ol className="mt-6">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="border-t border-white/20 last:border-b">
-                  <button type="button" onClick={() => setActive(i)} aria-pressed={active === i} className={`flex w-full gap-4 py-5 text-left transition-opacity ${active === i ? "opacity-100" : "opacity-70 hover:opacity-100"}`}>
-                    <span className="font-mono text-[15px] text-white/80">0{i + 1}</span>
+                  <button type="button" onClick={() => setActive(i)} aria-pressed={active === i} className={`flex w-full gap-4 border-l-4 py-5 pl-3 text-left ${active === i ? "border-white" : "border-transparent"}`}>
+                    <span className="font-mono text-[15px] text-white">0{i + 1}</span>
                     <span>
                       <span className="block text-[19px] font-semibold text-white">{s.title}</span>
-                      <span className="mt-1 block text-[16px] text-white/92">{s.body}</span>
+                      <span className="mt-1 block text-[16px] text-white">{s.body}</span>
                     </span>
                   </button>
                 </li>
@@ -267,7 +270,7 @@ function Closing() {
           </div>
           <figure className="flex flex-col items-center gap-3">
             <img src="/images/sam-avatar.webp" alt="Sam Halloran" className="size-24 rounded-full object-cover" />
-            <figcaption className="text-[15px] text-white/92">Sam Halloran, your engineer</figcaption>
+            <figcaption className="text-[15px] text-white">Sam Halloran, your engineer</figcaption>
           </figure>
         </div>
       </Container>
@@ -282,12 +285,12 @@ function Footer({ info }: { info: LandingInfo }) {
       <Container>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <HalloranLogo variant="white" />
-          <div className="text-[14px] text-white/92 md:text-right">
+          <div className="text-[14px] text-white md:text-right">
             <p>
               Halloran Appliance Repair, Stockport{hours && ` · ${hours} (UK time)`}
               {info.whatsapp_number && ` · WhatsApp ${info.whatsapp_number}`}
             </p>
-            <p className="mt-1 text-white/80">© 2026 Halloran Appliance Repair</p>
+            <p className="mt-1 text-white">© 2026 Halloran Appliance Repair</p>
           </div>
         </div>
       </Container>
