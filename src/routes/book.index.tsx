@@ -396,6 +396,7 @@ function BookPage() {
             </p>
 
             {!plateUrl ? (
+              <>
               <label className="mt-6 flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[32px] border border-divider bg-white p-6 text-center">
                 <span className="text-[15px] font-medium text-ink">Take a photo</span>
                 <input
@@ -419,6 +420,7 @@ function BookPage() {
                 />
               </label>
               {plateError && <p className="mt-3 text-[15px] text-baba-red">{plateError}</p>}
+              </>
             ) : (
               <div className="mt-6 rounded-[32px] border border-divider bg-white p-4">
                 <img src={plateUrl} alt="Your rating plate photo" className="w-full rounded-2xl" />
