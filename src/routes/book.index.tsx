@@ -6,7 +6,7 @@ import { createRequest, getUploadUrl, submitRequest, haversineKm } from "@/lib/i
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/book/")({
-  validateSearch: (s: Record<string, unknown>) => ({ retake: s.retake === true || s.retake === "true" ? true : undefined }),
+  validateSearch: (s: Record<string, unknown>): { retake?: boolean } => (s["retake"] === true || s["retake"] === "true" ? { retake: true } : {}),
   head: () => ({
     meta: [
       { title: "Book a repair | Halloran Appliance Repair" },

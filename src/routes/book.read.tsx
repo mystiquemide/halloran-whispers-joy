@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { getRead, plateStep, saveCorrections, startRead, transcribeStep, videoStep } from "@/lib/read.functions";
 
 export const Route = createFileRoute("/book/read")({
-  validateSearch: (s: Record<string, unknown>) => ({ fresh: s.fresh === true || s.fresh === "true" ? true : undefined }),
+  validateSearch: (s: Record<string, unknown>): { fresh?: boolean } => (s["fresh"] === true || s["fresh"] === "true" ? { fresh: true } : {}),
   head: () => ({
     meta: [
       { title: "Check your job | Halloran Appliance Repair" },
@@ -47,7 +47,7 @@ function grabFrames(url: string): Promise<string[]> {
       canvas.height = Math.round((v.videoHeight || 540) * scale);
       const next = () => {
         if (frames.length === points.length) return resolve(frames);
-        v.currentTime = v.duration * points[frames.length];
+        v.currentTime = v.duration * (points[frames.length] ?? 0.5);
       };
       v.onseeked = () => {
         canvas.getContext("2d")?.drawImage(v, 0, 0, canvas.width, canvas.height);
