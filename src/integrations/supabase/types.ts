@@ -40,6 +40,7 @@ export type Database = {
       }
       bookings: {
         Row: {
+          confirmation_email_sent_at: string | null
           confirmed_at: string | null
           email_reminder_sent_at: string | null
           end_at: string
@@ -53,6 +54,7 @@ export type Database = {
           whatsapp_reminder_sent_at: string | null
         }
         Insert: {
+          confirmation_email_sent_at?: string | null
           confirmed_at?: string | null
           email_reminder_sent_at?: string | null
           end_at: string
@@ -66,6 +68,7 @@ export type Database = {
           whatsapp_reminder_sent_at?: string | null
         }
         Update: {
+          confirmation_email_sent_at?: string | null
           confirmed_at?: string | null
           email_reminder_sent_at?: string | null
           end_at?: string

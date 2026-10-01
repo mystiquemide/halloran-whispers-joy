@@ -36,6 +36,13 @@
       "when": 1790877231281,
       "tag": "0004_lock_cron_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790878225313,
+      "tag": "0005_booking_confirmation_email",
+      "breakpoints": true
     }
   ]
 }

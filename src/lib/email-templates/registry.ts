@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { template as bookingReminder } from './booking-reminder'
+import { template as bookingConfirmation } from './booking-confirmation'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -16,4 +17,5 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'booking-reminder': bookingReminder,
+  'booking-confirmation': bookingConfirmation,
 }
