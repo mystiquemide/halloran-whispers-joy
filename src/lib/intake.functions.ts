@@ -78,7 +78,7 @@ const EXT_BY_MIME: Record<string, string> = {
   "image/heic": "heic",
 };
 
-const KIND_PREFIX: Record<string, string> = { voice: "audio/", video: "video/", plate: "image/" };
+const KIND_PREFIX = { voice: "audio/", video: "video/", plate: "image/" } as const;
 
 export const getUploadUrl = createServerFn({ method: "POST" })
   .inputValidator((data) => uploadSchema.parse(data))
