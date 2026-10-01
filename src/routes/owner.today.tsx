@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Check } from "lucide-react";
 import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { getDay, runningLate, sendReminder } from "@/lib/today.functions";
+import { sendRemindersNow } from "@/lib/reminders.functions";
 
 export const Route = createFileRoute("/owner/today")({
   head: () => ({
@@ -78,6 +79,23 @@ function Today() {
     } catch (e) {
       tab?.close();
       toast.error(e instanceof Error ? e.message : "Couldn't save that. Tap the time again.");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const sendEmails = useServerFn(sendRemindersNow);
+
+  async function onEmailReminders() {
+    setBusy("emails");
+    try {
+      const r = await sendEmails({ data: {} });
+      if (r.due === 0) toast.success("Nothing to send. Tomorrow's reminders are all done.");
+      else if (r.failed === 0) toast.success(`Sent ${r.sent} reminder${r.sent === 1 ? "" : "s"} for tomorrow.`);
+      else toast.error(`Sent ${r.sent}, but ${r.failed} failed. Tap the button again to retry.`);
+      void load(date);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Couldn't send the emails. Tap the button again.");
     } finally {
       setBusy(null);
     }
@@ -227,6 +245,14 @@ function Today() {
                   ))}
                 </ul>
               )}
+              <div className="mt-4">
+                <Button variant="outline" size="sm" disabled={busy === "emails"} onClick={onEmailReminders}>
+                  {busy === "emails" ? "Sending…" : "Send tomorrow's email reminders now"}
+                </Button>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Emails also go out on their own every evening at 18:00 (UK time). This button is the backup.
+                </p>
+              </div>
             </section>
           </>
         )}
