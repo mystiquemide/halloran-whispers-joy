@@ -151,9 +151,9 @@ function StatusPage() {
           <div>
             <div className="text-sm text-muted-foreground">{declined ? "Time you asked for" : "Time"}</div>
             <div className="mt-1 font-semibold">{dayFmt.format(new Date(s.start))}</div>
-            <div className="tabular-nums text-lg">
+            <div className="num text-lg">
               {timeFmt.format(new Date(s.start))}
-              {s.end ? ` to ${timeFmt.format(new Date(s.end))}` : ""} <span className="text-sm text-muted-foreground">UK time</span>
+              {s.end ? ` to ${timeFmt.format(new Date(s.end))}` : ""} <span className="font-sans text-sm font-normal text-muted-foreground">UK time</span>
             </div>
           </div>
         )}

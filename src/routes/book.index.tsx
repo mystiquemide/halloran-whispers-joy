@@ -613,8 +613,8 @@ function VoiceRecorder({ onRecorded, onDenied }: { onRecorded: (blob: Blob) => v
       >
         {recording ? "Recording… let go to stop" : "Hold to record"}
       </button>
-      {recording && <p className="tabular-nums text-[15px] text-ink">0:{String(seconds).padStart(2, "0")} / 1:00</p>}
-      {!recording && <p className="text-[13px] text-warm-gray">Up to 60 seconds.</p>}
+      {recording && <p className="num text-[15px] text-ink">0:{String(seconds).padStart(2, "0")} / 1:00</p>}
+      {!recording && <p className="text-[13px] text-warm-gray">Up to <span className="num">60</span> seconds.</p>}
     </div>
   );
 }

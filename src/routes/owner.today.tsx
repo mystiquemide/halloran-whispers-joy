@@ -156,7 +156,7 @@ function Today() {
             <div className="relative mt-6" style={{ height: (day.dayEnd - day.dayStart) * PX }}>
               {Array.from({ length: (day.dayEnd - day.dayStart) / 60 + 1 }, (_, i) => day.dayStart + i * 60).map((m) => (
                 <div key={m} className="absolute inset-x-0 flex items-start gap-2" style={{ top: (m - day.dayStart) * PX }}>
-                  <span className="-mt-2 w-12 shrink-0 tabular-nums text-xs text-muted-foreground">{hhmm(m)}</span>
+                  <span className="num -mt-2 w-12 shrink-0 text-xs text-muted-foreground">{hhmm(m)}</span>
                   <span className="mt-0 h-px flex-1 bg-border" />
                 </div>
               ))}
@@ -167,7 +167,7 @@ function Today() {
                   className="absolute left-14 right-0 flex items-center rounded-2xl border border-dashed border-border bg-muted/70 px-4 text-sm text-muted-foreground"
                   style={{ top: (b.startMin - day.dayStart) * PX, height: (b.endMin - b.startMin) * PX }}
                 >
-                  {b.label} <span className="ml-2 tabular-nums">{b.start} to {b.end}</span>
+                  {b.label} <span className="num ml-2">{b.start} to {b.end}</span>
                 </div>
               ))}
 
@@ -178,7 +178,7 @@ function Today() {
                       className="absolute left-14 right-0 flex items-center justify-center text-xs text-muted-foreground"
                       style={{ top: (j.startMin - j.drive - day.dayStart) * PX, height: j.drive * PX }}
                     >
-                      approx {j.drive} min drive
+                      approx <span className="num">{j.drive}</span> min drive
                     </div>
                   )}
                   <article
@@ -189,14 +189,14 @@ function Today() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-sm text-foreground">
-                          <span className="tabular-nums font-semibold">{j.start}</span> <span className="font-semibold">{j.name}</span> · {j.area} · {j.appliance}
+                          <span className="num">{j.start}</span> <span className="font-semibold">{j.name}</span> · {j.area} · {j.appliance}
                         </p>
                         <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <span className={`rounded-full px-2 py-0.5 ${j.parts === "on_van" ? "bg-secondary text-secondary-foreground" : "bg-accent text-accent-foreground"}`}>
                             {j.parts === "on_van" ? "Parts on van" : "Part ordered"}
                           </span>
-                          <span className="tabular-nums">{j.minutes} min</span>
-                          {j.late && <span>Told {j.late} min late</span>}
+                          <span><span className="num">{j.minutes}</span> min</span>
+                          {j.late && <span>Told <span className="num">{j.late}</span> min late</span>}
                         </p>
                       </div>
                       <Button size="sm" variant="outline" onClick={() => setLateFor(lateFor === j.id ? null : j.id)} aria-expanded={lateFor === j.id}>
@@ -211,7 +211,7 @@ function Today() {
                     >
                       {([15, 30, 45] as const).map((n) => (
                         <Button key={n} size="sm" disabled={busy === j.id} onClick={() => onLate(j.id, n)}>
-                          {n} min
+                          <span className="num">{n}</span> min
                         </Button>
                       ))}
                     </div>
@@ -231,7 +231,7 @@ function Today() {
                   {day.tomorrow.map((t) => (
                     <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
                       <div>
-                        <p className="text-foreground"><span className="tabular-nums">{t.time}</span> {t.name} · {t.appliance}</p>
+                        <p className="text-foreground"><span className="num">{t.time}</span> {t.name} · {t.appliance}</p>
                         <p className="text-xs text-muted-foreground">{t.emailSent ? "Email reminder sent" : "Email reminder not sent"}</p>
                       </div>
                       {t.waSent ? (
@@ -250,7 +250,7 @@ function Today() {
                   {busy === "emails" ? "Sending…" : "Send tomorrow's email reminders now"}
                 </Button>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Emails also go out on their own every evening at 18:00 (UK time). This button is the backup.
+                  Emails also go out on their own every evening at <span className="num">18:00</span> (UK time). This button is the backup.
                 </p>
               </div>
             </section>

@@ -161,7 +161,7 @@ function AutoField({
         value={value}
         placeholder={placeholder}
         aria-invalid={!!error}
-        className={mono ? "font-mono" : undefined}
+        className={mono ? "font-mono" : type === "time" || inputMode === "decimal" ? "num" : undefined}
         onChange={(e) => setValue(e.target.value)}
         onBlur={onBlur}
       />
@@ -376,10 +376,10 @@ function HourRow({ weekday, initial }: { weekday: number; initial: Hour }) {
         </label>
         {row.is_working ? (
           <div className="flex items-center gap-2">
-            <Input aria-label={`${DAYS[weekday]} start`} type="time" className="w-28 tabular-nums" value={row.start_time}
+            <Input aria-label={`${DAYS[weekday]} start`} type="time" className="num w-28" value={row.start_time}
               onChange={(e) => setRow({ ...row, start_time: e.target.value })} onBlur={() => persist(row)} />
             <span>to</span>
-            <Input aria-label={`${DAYS[weekday]} end`} type="time" className="w-28 tabular-nums" value={row.end_time}
+            <Input aria-label={`${DAYS[weekday]} end`} type="time" className="num w-28" value={row.end_time}
               onChange={(e) => setRow({ ...row, end_time: e.target.value })} onBlur={() => persist(row)} />
           </div>
         ) : (
@@ -429,7 +429,7 @@ function BlockedCard({ initial }: { initial: Blocked[] }) {
             <li key={b.id} className="flex items-center justify-between gap-3 rounded-[12px] border border-border px-4 py-2">
               <span>
                 <span className="font-semibold">{b.label}</span>, {DAYS[b.weekday]}{" "}
-                <span className="tabular-nums">{hhmm(b.start_time)} to {hhmm(b.end_time)}</span> UK time
+                <span className="num">{hhmm(b.start_time)} to {hhmm(b.end_time)}</span> UK time
               </span>
               <Button variant="outline" size="sm" onClick={() => remove(b.id)}>Remove</Button>
             </li>
@@ -442,8 +442,8 @@ function BlockedCard({ initial }: { initial: Blocked[] }) {
           {DAY_ORDER.map((d) => <option key={d} value={d}>{DAYS[d]}</option>)}
         </select>
         <Input aria-label="Label" placeholder="Label, like Parts run" value={draft.label} onChange={(e) => setDraft({ ...draft, label: e.target.value })} />
-        <Input aria-label="Start" type="time" className="tabular-nums" value={draft.start_time} onChange={(e) => setDraft({ ...draft, start_time: e.target.value })} />
-        <Input aria-label="End" type="time" className="tabular-nums" value={draft.end_time} onChange={(e) => setDraft({ ...draft, end_time: e.target.value })} />
+        <Input aria-label="Start" type="time" className="num" value={draft.start_time} onChange={(e) => setDraft({ ...draft, start_time: e.target.value })} />
+        <Input aria-label="End" type="time" className="num" value={draft.end_time} onChange={(e) => setDraft({ ...draft, end_time: e.target.value })} />
       </div>
       <div className="flex items-center gap-3">
         <Button onClick={add}>Add blocked window</Button>

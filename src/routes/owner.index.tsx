@@ -134,7 +134,7 @@ function Inbox() {
                     <p className="text-body text-ink">No new requests.</p>
                     <p className="mt-2 text-body text-soft-ink">
                       {list.nextToday
-                        ? <>Next job: <span className="tabular-nums">{timeFmt.format(new Date(list.nextToday.start))}</span>{list.nextToday.area ? ` in ${list.nextToday.area}` : ""}</>
+                        ? <>Next job: <span className="num">{timeFmt.format(new Date(list.nextToday.start))}</span>{list.nextToday.area ? ` in ${list.nextToday.area}` : ""}</>
                         : "Nothing booked today."}
                     </p>
                   </>
@@ -160,7 +160,7 @@ function Inbox() {
                       <span>{r.appliance ? (APPLIANCE[r.appliance] ?? r.appliance) : "Appliance not given"}</span>
                       <Pill c={r.confidence} />
                     </div>
-                    <div className="mt-1 tabular-nums text-[14px] text-ink">{r.start && r.end ? slotText(r.start, r.end) : <span className="font-sans text-warm-gray">No time picked</span>}</div>
+                    <div className="mt-1 text-[14px] text-ink">{r.start && r.end ? <span className="num">{slotText(r.start, r.end)}</span> : <span className="text-warm-gray">No time picked</span>}</div>
                   </button>
                 </li>
               ))}
@@ -380,7 +380,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
       <div className="rounded-2xl bg-white p-5 shadow-card">
         <h3 className="text-[17px] font-semibold">Slot <span className="text-[13px] font-normal text-warm-gray">UK time</span></h3>
         <p className="mt-2 text-[15px]">
-          {slotStart && slotEnd ? <span className="tabular-nums">{slotText(slotStart, slotEnd)}</span> : "No time picked."}
+          {slotStart && slotEnd ? <span className="num">{slotText(slotStart, slotEnd)}</span> : "No time picked."}
           {" · "}{d.booking?.job_minutes ?? d.jobMinutes} min
           {d.driveMinutes != null && ` · approx ${d.driveMinutes} min from ${d.driveFrom}`}
         </p>
@@ -445,7 +445,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
                 <p className="text-[15px] font-medium">Job length</p>
                 <div className="mt-2 flex items-center gap-3">
                   <Button variant="outline" size="sm" aria-label="15 minutes less" disabled={len <= 15} onClick={() => setLen((l) => l - 15)}>−</Button>
-                  <span className="min-w-[72px] text-center tabular-nums text-[17px]">{len} min</span>
+                  <span className="min-w-[72px] text-center text-[17px]"><span className="num">{len}</span> min</span>
                   <Button variant="outline" size="sm" aria-label="15 minutes more" disabled={len >= 480} onClick={() => setLen((l) => l + 15)}>+</Button>
                 </div>
               </div>
@@ -483,7 +483,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
                         onClick={() => setPick(s.start)}
                         className={`flex w-full items-center justify-between rounded-xl border-2 px-4 py-3 text-left ${pick === s.start ? "border-ink" : "border-divider"}`}
                       >
-                        <span className="tabular-nums text-[15px]">{slotText(s.start, s.end)}</span>
+                        <span className="num text-[15px]">{slotText(s.start, s.end)}</span>
                         <span className="text-[13px] text-warm-gray">approx {s.travel_minutes} min drive</span>
                       </button>
                     ))}
