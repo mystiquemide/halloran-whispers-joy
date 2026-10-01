@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Public and owner headers live in one AppShell rendered by __root; it picks the header from the pathname. Why: one place for chrome across all routes.
+- Anonymous visitors get no direct table or storage access; every customer action goes through server functions using the admin client. Why: customers never sign in, so RLS is owner-only.
