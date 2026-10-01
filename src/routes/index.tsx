@@ -226,11 +226,7 @@ function Prices({ info }: { info: LandingInfo }) {
         <h2 className="text-section">Prices</h2>
         <ul className="mt-6 max-w-[640px]">
           {info.diagnostic_price > 0 && <Row label="Diagnostic visit" price={`£${info.diagnostic_price}`} />}
-          {[...info.prices].sort((a, b) => {
-            const aIndex = PRICE_ORDER.indexOf(a.appliance);
-            const bIndex = PRICE_ORDER.indexOf(b.appliance);
-            return (aIndex < 0 ? PRICE_ORDER.length : aIndex) - (bIndex < 0 ? PRICE_ORDER.length : bIndex);
-          }).map((p) => (
+          {PRICE_ORDER.map((key) => info.prices.find((p) => p.appliance === key)).filter((p) => p !== undefined).map((p) => (
             <Row key={p.appliance} label={`${PRICE_LABELS[p.appliance] ?? p.appliance} repair`} price={`from £${p.from_price}`} />
           ))}
         </ul>
