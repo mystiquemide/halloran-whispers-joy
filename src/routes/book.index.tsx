@@ -338,6 +338,13 @@ function BookPage() {
                       setVideoUrl(url);
                       startUpload("video", f, f.type || "video/mp4");
                     };
+                    // Some phones record formats this browser can't preview (for example .mov).
+                    // Don't block the customer: accept it and let the server-side read handle it.
+                    probe.onerror = () => {
+                      setVideoFile(f);
+                      setVideoUrl(url);
+                      startUpload("video", f, f.type || "video/mp4");
+                    };
                     probe.src = url;
                   }}
                 />
