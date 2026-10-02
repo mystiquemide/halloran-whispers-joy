@@ -50,6 +50,13 @@
       "when": 1790909139455,
       "tag": "0006_sam_view_action_log",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1790909631911,
+      "tag": "0007_visitor_rate_limits",
+      "breakpoints": true
     }
   ]
 }
