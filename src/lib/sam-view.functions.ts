@@ -29,7 +29,7 @@ function maskMobile(m: string | null) {
 function maskEmail(e: string | null) {
   if (!e || !e.includes("@")) return e ? "•••" : null;
   const [u, dom] = e.split("@");
-  return `${u.slice(0, 1)}•••@${dom}`;
+  return `${(u ?? "").slice(0, 1)}•••@${dom}`;
 }
 
 export const getSamView = createServerFn({ method: "POST" })
