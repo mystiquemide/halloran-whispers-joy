@@ -19,7 +19,7 @@ import { Route as OwnerLoginRouteImport } from './routes/owner.login'
 import { Route as OwnerSettingsRouteImport } from './routes/owner.settings'
 import { Route as OwnerTodayRouteImport } from './routes/owner.today'
 import { Route as RIdRouteImport } from './routes/r.$id'
-import { Route as RIdSamRouteImport } from './routes/r.$id.sam'
+import { Route as RIdSamRouteImport } from './routes/r.$id_.sam'
 import { Route as ApiPublicCronSendRemindersRouteImport } from './routes/api/public/cron/send-reminders'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -74,9 +74,9 @@ const RIdRoute = RIdRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const RIdSamRoute = RIdSamRouteImport.update({
-  id: '/sam',
-  path: '/sam',
-  getParentRoute: () => RIdRoute,
+  id: '/r/$id_/sam',
+  path: '/r/$id/sam',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicCronSendRemindersRoute =
   ApiPublicCronSendRemindersRouteImport.update({
@@ -99,7 +99,7 @@ export interface FileRoutesByFullPath {
   '/owner/login': typeof OwnerLoginRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/today': typeof OwnerTodayRoute
-  '/r/$id': typeof RIdRouteWithChildren
+  '/r/$id': typeof RIdRoute
   '/book/': typeof BookIndexRoute
   '/owner/': typeof OwnerIndexRoute
   '/r/$id/sam': typeof RIdSamRoute
@@ -113,7 +113,7 @@ export interface FileRoutesByTo {
   '/owner/login': typeof OwnerLoginRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/today': typeof OwnerTodayRoute
-  '/r/$id': typeof RIdRouteWithChildren
+  '/r/$id': typeof RIdRoute
   '/book': typeof BookIndexRoute
   '/owner': typeof OwnerIndexRoute
   '/r/$id/sam': typeof RIdSamRoute
@@ -129,10 +129,10 @@ export interface FileRoutesById {
   '/owner/login': typeof OwnerLoginRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/today': typeof OwnerTodayRoute
-  '/r/$id': typeof RIdRouteWithChildren
+  '/r/$id': typeof RIdRoute
   '/book/': typeof BookIndexRoute
   '/owner/': typeof OwnerIndexRoute
-  '/r/$id/sam': typeof RIdSamRoute
+  '/r/$id_/sam': typeof RIdSamRoute
   '/api/public/cron/send-reminders': typeof ApiPublicCronSendRemindersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -178,7 +178,7 @@ export interface FileRouteTypes {
     | '/r/$id'
     | '/book/'
     | '/owner/'
-    | '/r/$id/sam'
+    | '/r/$id_/sam'
     | '/api/public/cron/send-reminders'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -188,8 +188,9 @@ export interface RootRouteChildren {
   OwnerRoute: typeof OwnerRouteWithChildren
   BookReadRoute: typeof BookReadRoute
   BookSlotsRoute: typeof BookSlotsRoute
-  RIdRoute: typeof RIdRouteWithChildren
+  RIdRoute: typeof RIdRoute
   BookIndexRoute: typeof BookIndexRoute
+  RIdSamRoute: typeof RIdSamRoute
   ApiPublicCronSendRemindersRoute: typeof ApiPublicCronSendRemindersRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -266,12 +267,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/r/$id/sam': {
-      id: '/r/$id/sam'
-      path: '/sam'
+    '/r/$id_/sam': {
+      id: '/r/$id_/sam'
+      path: '/r/$id/sam'
       fullPath: '/r/$id/sam'
       preLoaderRoute: typeof RIdSamRouteImport
-      parentRoute: typeof RIdRoute
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/cron/send-reminders': {
       id: '/api/public/cron/send-reminders'
@@ -306,23 +307,14 @@ const OwnerRouteChildren: OwnerRouteChildren = {
 
 const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
 
-interface RIdRouteChildren {
-  RIdSamRoute: typeof RIdSamRoute
-}
-
-const RIdRouteChildren: RIdRouteChildren = {
-  RIdSamRoute: RIdSamRoute,
-}
-
-const RIdRouteWithChildren = RIdRoute._addFileChildren(RIdRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OwnerRoute: OwnerRouteWithChildren,
   BookReadRoute: BookReadRoute,
   BookSlotsRoute: BookSlotsRoute,
-  RIdRoute: RIdRouteWithChildren,
+  RIdRoute: RIdRoute,
   BookIndexRoute: BookIndexRoute,
+  RIdSamRoute: RIdSamRoute,
   ApiPublicCronSendRemindersRoute: ApiPublicCronSendRemindersRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
