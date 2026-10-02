@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { allCandidates, postcodeDistrict, proposeSlots, roundUp, type SlotInput } from "./slots";
-import { northLine } from "./parts-wording";
 
 const tokenSchema = z.object({
   request_id: z.string().uuid(),
@@ -90,7 +89,6 @@ export async function buildInput(request_id: string, public_token: string | null
 }
 
 const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short" });
-const finishFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 export const proposeSlotsFn = createServerFn({ method: "POST" })
   .inputValidator((d) => tokenSchema.parse(d))
@@ -110,11 +108,12 @@ export const proposeSlotsFn = createServerFn({ method: "POST" })
       diagnostic,
       orderPart: toOrder[0]?.name ?? null,
       partsOnVan: !diagnostic && toOrder.length === 0,
+      northCutoff: isNorth ? input.northCutoff : null,
       slots: slots.map((s) => ({
         start: s.start.toISOString(),
         end: s.end.toISOString(),
         travel_minutes: s.travel_minutes,
-        reason: isNorth ? `${reasonBase}. ${northLine(input.northCutoff, finishFmt.format(s.end))}` : reasonBase,
+        reason: reasonBase,
       })),
     };
   });

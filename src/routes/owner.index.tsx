@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { approveRequest, declineRequest, getRequestDetail, listRequests, ownerSlots } from "@/lib/owner.functions";
-import { northLine } from "@/lib/parts-wording";
+import { cutoffLabel } from "@/lib/parts-wording";
 
 const timeOnly = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
@@ -385,7 +385,7 @@ function DetailPane({ id, onChanged }: { id: string; onChanged: () => void }) {
           {d.driveMinutes != null && ` · approx ${d.driveMinutes} min from ${d.driveFrom}`}
         </p>
         {d.northCutoff && slotEnd && (
-          <p className="mt-1 text-[14px] text-soft-ink">{northLine(d.northCutoff, timeOnly.format(new Date(slotEnd)))}</p>
+          <p className="mt-1 text-[14px] text-soft-ink">North of the M60 after <span className="num">{cutoffLabel(d.northCutoff)}</span>, so this job finishes by <span className="num">{timeOnly.format(new Date(slotEnd))}</span></p>
         )}
         <h3 className="mt-4 text-[17px] font-semibold">Parts</h3>
         {(r?.parts.length ?? 0) === 0 ? (

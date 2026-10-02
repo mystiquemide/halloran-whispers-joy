@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Container, PageTitle } from "@/components/AppShell";
+import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { getRead, plateStep, saveCorrections, startRead, transcribeStep, videoStep } from "@/lib/read.functions";
 
@@ -149,7 +149,7 @@ function ReadPage() {
     return (
       <Container>
         <div className="mx-auto max-w-[560px] py-12">
-          <PageTitle>Here's what Sam will see</PageTitle>
+          <h1 className="text-heading">Here's what Sam will see</h1>
           <p className="mt-4 text-body text-soft-ink">We couldn't find your booking on this device.</p>
           <Button asChild className="mt-6">
             <Link to="/book">Start a booking</Link>
@@ -162,7 +162,7 @@ function ReadPage() {
   return (
     <Container>
       <div className="mx-auto max-w-[880px] py-8 pb-24">
-        <PageTitle>Here's what Sam will see</PageTitle>
+        <h1 className="text-heading">Here's what Sam will see</h1>
 
         {(phase === "loading" || phase === "running") && (
           <div className="mt-8 rounded-2xl bg-white p-6 shadow-card">
