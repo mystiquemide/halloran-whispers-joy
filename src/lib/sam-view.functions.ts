@@ -50,6 +50,8 @@ export const getSamView = createServerFn({ method: "POST" })
 export const samSlots = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => adjustSchema.omit({ id: true }).extend({ token }).parse(d))
   .handler(async ({ data }) => {
+    const rl = await import("./rate-limit.server");
+    await rl.limitIp("sam-adjust", 20, rl.MSG_TRIES);
     const { id } = await requestIdFor(data.token);
     return slotsCore({ id, job_minutes: data.job_minutes, parts: data.parts });
   });
@@ -57,6 +59,8 @@ export const samSlots = createServerFn({ method: "POST" })
 export const samApprove = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ token, adjust: approveAdjustSchema }).parse(d))
   .handler(async ({ data }) => {
+    const rl = await import("./rate-limit.server");
+    await rl.limitIp("sam-action", 20, rl.MSG_TRIES);
     const { admin, id } = await requestIdFor(data.token);
     await countAction(admin, id, "approve");
     return approveCore({ id, adjust: data.adjust });
@@ -65,6 +69,8 @@ export const samApprove = createServerFn({ method: "POST" })
 export const samDecline = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ token, reason: z.string().trim().min(3).max(500) }).parse(d))
   .handler(async ({ data }) => {
+    const rl = await import("./rate-limit.server");
+    await rl.limitIp("sam-action", 20, rl.MSG_TRIES);
     const { admin, id } = await requestIdFor(data.token);
     await countAction(admin, id, "decline");
     return declineCore({ id, reason: data.reason });
