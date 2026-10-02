@@ -336,13 +336,18 @@ export async function approveCore(data: { id: string; adjust: z.infer<typeof app
       .update({ status: "approved", requested_start: booking!.start_at, requested_end: booking!.end_at })
       .eq("id", r.id);
     return finish(booking!, parts, diagnostic);
-  });
+}
 
 export const declineRequest = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.string().uuid(), reason: z.string().trim().min(3).max(500) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertOwner(context.supabase);
+    return declineCore(data);
+  });
+
+/** Shared decline logic. Caller must authorise first. */
+export async function declineCore(data: { id: string; reason: string }) {
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
     const { data: r } = await admin.from("requests").select("status, customer_name, mobile, public_token").eq("id", data.id).maybeSingle();
     if (!r) throw new Error("That request doesn't exist.");
@@ -361,4 +366,4 @@ export const declineRequest = createServerFn({ method: "POST" })
       message,
       waUrl: digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null,
     };
-  });
+}
