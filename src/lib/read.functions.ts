@@ -38,13 +38,17 @@ export const startRead = createServerFn({ method: "POST" })
     const { admin, req } = await loadRequest(data.request_id, data.public_token);
     if (!req.plate_path) throw new Error("We need a photo of the rating plate first.");
     if ((req.read_runs ?? 0) >= 3) return { limited: true as const };
+    const rl = await import("./rate-limit.server");
+    await rl.limitIp("read", 10, rl.MSG_READS);
+    // Global daily AI cap (UTC day). Over it, skip the AI: the plate step marks it read_failed.
+    const aiCapped = !(await rl.hit("ai:global", rl.DAY, 150));
     await admin
       .from("requests")
       .update({ read_runs: (req.read_runs ?? 0) + 1, status: "reading" })
       .eq("id", req.id);
-    const { error } = await admin.from("job_reads").insert({ request_id: req.id, raw: {} });
+    const { error } = await admin.from("job_reads").insert({ request_id: req.id, raw: aiCapped ? { ai_capped: true } : {} });
     if (error) throw new Error("We couldn't start reading your job. Try again in a minute.");
-    return { limited: false as const, hasVoice: !!req.voice_path, hasVideo: !!req.video_path };
+    return { limited: false as const, hasVoice: !aiCapped && !!req.voice_path, hasVideo: !aiCapped && !!req.video_path };
   });
 
 /** Step 2: transcribe the voice note. Failure is fine, we carry on. */
@@ -107,6 +111,10 @@ export const plateStep = createServerFn({ method: "POST" })
     const { admin, req } = await loadRequest(data.request_id, data.public_token);
     const read = await latestRead(admin, req.id);
     if (!read) throw new Error("We couldn't find this job. Start again from the booking page.");
+    if (read.raw?.ai_capped) {
+      await admin.from("requests").update({ status: "read_failed" }).eq("id", req.id);
+      return { status: "read_failed" as const };
+    }
     const { downloadFile, blobToDataUrl, readJob, matchParts, READ_MODEL } = await import("./read.server");
 
     let plateDataUrl: string | null = null;
