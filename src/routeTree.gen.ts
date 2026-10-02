@@ -19,6 +19,7 @@ import { Route as OwnerLoginRouteImport } from './routes/owner.login'
 import { Route as OwnerSettingsRouteImport } from './routes/owner.settings'
 import { Route as OwnerTodayRouteImport } from './routes/owner.today'
 import { Route as RIdRouteImport } from './routes/r.$id'
+import { Route as RIdSamRouteImport } from './routes/r.$id.sam'
 import { Route as ApiPublicCronSendRemindersRouteImport } from './routes/api/public/cron/send-reminders'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -72,6 +73,11 @@ const RIdRoute = RIdRouteImport.update({
   path: '/r/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RIdSamRoute = RIdSamRouteImport.update({
+  id: '/sam',
+  path: '/sam',
+  getParentRoute: () => RIdRoute,
+} as any)
 const ApiPublicCronSendRemindersRoute =
   ApiPublicCronSendRemindersRouteImport.update({
     id: '/api/public/cron/send-reminders',
@@ -93,9 +99,10 @@ export interface FileRoutesByFullPath {
   '/owner/login': typeof OwnerLoginRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/today': typeof OwnerTodayRoute
-  '/r/$id': typeof RIdRoute
+  '/r/$id': typeof RIdRouteWithChildren
   '/book/': typeof BookIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/r/$id/sam': typeof RIdSamRoute
   '/api/public/cron/send-reminders': typeof ApiPublicCronSendRemindersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -106,9 +113,10 @@ export interface FileRoutesByTo {
   '/owner/login': typeof OwnerLoginRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/today': typeof OwnerTodayRoute
-  '/r/$id': typeof RIdRoute
+  '/r/$id': typeof RIdRouteWithChildren
   '/book': typeof BookIndexRoute
   '/owner': typeof OwnerIndexRoute
+  '/r/$id/sam': typeof RIdSamRoute
   '/api/public/cron/send-reminders': typeof ApiPublicCronSendRemindersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -121,9 +129,10 @@ export interface FileRoutesById {
   '/owner/login': typeof OwnerLoginRoute
   '/owner/settings': typeof OwnerSettingsRoute
   '/owner/today': typeof OwnerTodayRoute
-  '/r/$id': typeof RIdRoute
+  '/r/$id': typeof RIdRouteWithChildren
   '/book/': typeof BookIndexRoute
   '/owner/': typeof OwnerIndexRoute
+  '/r/$id/sam': typeof RIdSamRoute
   '/api/public/cron/send-reminders': typeof ApiPublicCronSendRemindersRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/r/$id'
     | '/book/'
     | '/owner/'
+    | '/r/$id/sam'
     | '/api/public/cron/send-reminders'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/r/$id'
     | '/book'
     | '/owner'
+    | '/r/$id/sam'
     | '/api/public/cron/send-reminders'
     | '/lovable/email/transactional/preview'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/r/$id'
     | '/book/'
     | '/owner/'
+    | '/r/$id/sam'
     | '/api/public/cron/send-reminders'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -176,7 +188,7 @@ export interface RootRouteChildren {
   OwnerRoute: typeof OwnerRouteWithChildren
   BookReadRoute: typeof BookReadRoute
   BookSlotsRoute: typeof BookSlotsRoute
-  RIdRoute: typeof RIdRoute
+  RIdRoute: typeof RIdRouteWithChildren
   BookIndexRoute: typeof BookIndexRoute
   ApiPublicCronSendRemindersRoute: typeof ApiPublicCronSendRemindersRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -254,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/r/$id/sam': {
+      id: '/r/$id/sam'
+      path: '/sam'
+      fullPath: '/r/$id/sam'
+      preLoaderRoute: typeof RIdSamRouteImport
+      parentRoute: typeof RIdRoute
+    }
     '/api/public/cron/send-reminders': {
       id: '/api/public/cron/send-reminders'
       path: '/api/public/cron/send-reminders'
@@ -287,12 +306,22 @@ const OwnerRouteChildren: OwnerRouteChildren = {
 
 const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
 
+interface RIdRouteChildren {
+  RIdSamRoute: typeof RIdSamRoute
+}
+
+const RIdRouteChildren: RIdRouteChildren = {
+  RIdSamRoute: RIdSamRoute,
+}
+
+const RIdRouteWithChildren = RIdRoute._addFileChildren(RIdRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OwnerRoute: OwnerRouteWithChildren,
   BookReadRoute: BookReadRoute,
   BookSlotsRoute: BookSlotsRoute,
-  RIdRoute: RIdRoute,
+  RIdRoute: RIdRouteWithChildren,
   BookIndexRoute: BookIndexRoute,
   ApiPublicCronSendRemindersRoute: ApiPublicCronSendRemindersRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

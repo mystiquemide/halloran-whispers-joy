@@ -6,7 +6,7 @@ import { getSamView, samApprove, samDecline, samSlots } from "@/lib/sam-view.fun
 
 const desc = "Try the owner side of Halloran Appliance Repair: see one repair request the way Sam sees it, then approve, adjust or decline it.";
 
-export const Route = createFileRoute("/r/$id/sam")({
+export const Route = createFileRoute("/r/$id_/sam")({
   head: () => ({
     meta: [
       { title: "Sam's view | Halloran Appliance Repair" },
