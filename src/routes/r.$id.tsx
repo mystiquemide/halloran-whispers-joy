@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { getRequestStatus, rebookDeclined } from "@/lib/status.functions";
@@ -183,7 +183,14 @@ function StatusPage() {
       </div>
 
       <div className="mt-6">
-        {s.status === "requested" && <p className="text-lg">{s.owner} usually replies between jobs.</p>}
+        {s.status === "requested" && (
+          <>
+            <p className="text-lg">{s.owner} usually replies between jobs.</p>
+            <Button asChild variant="secondary" className="mt-4">
+              <Link to="/r/$id/sam" params={{ id }}>See this as Sam</Link>
+            </Button>
+          </>
+        )}
         {approved && (
           <>
             <p className="text-lg">You're booked. {s.owner} has sent you the details on WhatsApp.</p>

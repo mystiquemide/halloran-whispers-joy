@@ -143,7 +143,12 @@ export const getRequestDetail = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const sb = context.supabase as any;
     await assertOwner(sb);
-    const { data: r } = await sb.from("requests").select("*").eq("id", data.id).maybeSingle();
+    return detailCore(sb, data.id);
+  });
+
+/** Shared by the owner inbox and the token-based Sam's view. Caller must authorise first. */
+export async function detailCore(sb: any, id: string) {
+    const { data: r } = await sb.from("requests").select("*").eq("id", id).maybeSingle();
     if (!r) throw new Error("That request doesn't exist.");
     const read = (await latestReads(sb, [r.id])).get(r.id) ?? null;
     const { data: booking } = await sb.from("bookings").select("*").eq("request_id", r.id).maybeSingle();
@@ -206,38 +211,42 @@ export const getRequestDetail = createServerFn({ method: "POST" })
         ? { start: booking.start_at as string, end: booking.end_at as string, job_minutes: booking.job_minutes as number, parts_status: booking.parts_status as string, part_eta: booking.part_eta as string | null, email_sent: !!(booking as any).confirmation_email_sent_at }
         : null,
     };
-  });
+}
 
-const adjustSchema = z.object({
+export const adjustSchema = z.object({
   id: z.string().uuid(),
   job_minutes: z.number().int().min(15).max(480).refine((n) => n % 15 === 0),
   parts: z.array(z.object({ name: z.string(), part_number: z.string().nullable(), status: z.enum(["on_van", "order_needed"]) })),
 });
+
+export async function slotsCore(data: z.infer<typeof adjustSchema>) {
+  const { input } = await buildInput(data.id, null, {
+    jobMinutes: data.job_minutes,
+    toOrder: data.parts.filter((p) => p.status === "order_needed"),
+  });
+  return proposeSlots(input, 6).map((s) => ({ start: s.start.toISOString(), end: s.end.toISOString(), travel_minutes: s.travel_minutes }));
+}
 
 export const ownerSlots = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => adjustSchema.parse(d))
   .handler(async ({ data, context }) => {
     await assertOwner(context.supabase);
-    const { input } = await buildInput(data.id, null, {
-      jobMinutes: data.job_minutes,
-      toOrder: data.parts.filter((p) => p.status === "order_needed"),
-    });
-    return proposeSlots(input, 6).map((s) => ({ start: s.start.toISOString(), end: s.end.toISOString(), travel_minutes: s.travel_minutes }));
+    return slotsCore(data);
   });
+
+export const approveAdjustSchema = adjustSchema.omit({ id: true }).extend({ start: z.string().datetime().nullable() }).nullable();
 
 export const approveRequest = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
-    z
-      .object({
-        id: z.string().uuid(),
-        adjust: adjustSchema.omit({ id: true }).extend({ start: z.string().datetime().nullable() }).nullable(),
-      })
-      .parse(d),
-  )
+  .inputValidator((d) => z.object({ id: z.string().uuid(), adjust: approveAdjustSchema }).parse(d))
   .handler(async ({ data, context }) => {
     await assertOwner(context.supabase);
+    return approveCore(data);
+  });
+
+/** Shared approve logic. Caller must authorise first. */
+export async function approveCore(data: { id: string; adjust: z.infer<typeof approveAdjustSchema> }) {
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
     const { data: r } = await admin.from("requests").select("*").eq("id", data.id).maybeSingle();
     if (!r) throw new Error("That request doesn't exist.");
@@ -327,13 +336,18 @@ export const approveRequest = createServerFn({ method: "POST" })
       .update({ status: "approved", requested_start: booking!.start_at, requested_end: booking!.end_at })
       .eq("id", r.id);
     return finish(booking!, parts, diagnostic);
-  });
+}
 
 export const declineRequest = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.string().uuid(), reason: z.string().trim().min(3).max(500) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertOwner(context.supabase);
+    return declineCore(data);
+  });
+
+/** Shared decline logic. Caller must authorise first. */
+export async function declineCore(data: { id: string; reason: string }) {
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
     const { data: r } = await admin.from("requests").select("status, customer_name, mobile, public_token").eq("id", data.id).maybeSingle();
     if (!r) throw new Error("That request doesn't exist.");
@@ -352,4 +366,4 @@ export const declineRequest = createServerFn({ method: "POST" })
       message,
       waUrl: digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null,
     };
-  });
+}

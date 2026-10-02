@@ -288,6 +288,35 @@ export type Database = {
         }
         Relationships: []
       }
+      sam_view_actions: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          request_id: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          request_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sam_view_actions_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       settings: {
         Row: {
           base_lat: number | null
