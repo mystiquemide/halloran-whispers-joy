@@ -15,3 +15,4 @@
 - Slot proposals come from a pure, unit-tested engine; the final slot claim goes through one locked database function. Why: no double bookings and testable rules.
 - Owner actions are server functions that verify is_owner first; bookings have one row per request (unique index) so approve is idempotent. Why: safe double clicks and owner-only writes.
 - North cutoff is returned once with slot-list metadata, not repeated in each slot reason. Why: the same location rule should appear once above the choices.
+- The no-login Sam's view (/r/{token}/sam) authorises by public_token and calls the same shared approve/decline/detail cores as the owner inbox, capped at 5 actions per request. Why: identical booking behaviour without a second code path.
