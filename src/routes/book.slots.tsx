@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { Container, PageTitle } from "@/components/AppShell";
+import { Container } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
+import { cutoffLabel } from "@/lib/parts-wording";
 import { proposeSlotsFn, requestSlotFn } from "@/lib/slots.functions";
 
 export const Route = createFileRoute("/book/slots")({
@@ -86,7 +87,7 @@ function SlotsPage() {
     return (
       <Container>
         <div className="mx-auto max-w-[560px] py-12">
-          <PageTitle>Pick a time</PageTitle>
+          <h1 className="text-heading">Pick a time</h1>
           <p className="mt-4 text-body text-soft-ink">We couldn't find your booking on this device.</p>
           <Button asChild className="mt-6">
             <Link to="/book">Start a booking</Link>
@@ -103,7 +104,7 @@ function SlotsPage() {
   return (
     <Container>
       <div className="mx-auto max-w-[560px] py-8 pb-24">
-        <PageTitle>Pick a time</PageTitle>
+        <h1 className="text-heading">Pick a time</h1>
 
         {loadError && (
           <div className="mt-8 rounded-2xl bg-white p-6 shadow-card">
@@ -131,6 +132,10 @@ function SlotsPage() {
         {data && (
           <>
             <p className="mt-4 text-body text-soft-ink">Job length {summary}</p>
+
+            {data.northCutoff && (
+              <p className="mt-4 text-body text-soft-ink">North of the M60: Sam finishes jobs here by <span className="num">{cutoffLabel(data.northCutoff)}</span>.</p>
+            )}
 
             {notice && <p className="mt-4 rounded-2xl bg-white p-4 text-body text-baba-red shadow-card">{notice}</p>}
 
