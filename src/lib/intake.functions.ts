@@ -34,6 +34,9 @@ export function haversineKm(lat1: number, lng1: number, lat2: number, lng2: numb
 }
 
 export const createRequest = createServerFn({ method: "POST" }).handler(async () => {
+  const rl = await import("./rate-limit.server");
+  await rl.limitIp("create", 5, rl.MSG_REQUESTS);
+  await rl.limitIp("create", 15, rl.MSG_REQUESTS, rl.DAY);
   const admin = await getAdmin();
   const { data, error } = await admin
     .from("requests")
@@ -83,6 +86,8 @@ const KIND_PREFIX = { voice: "audio/", video: "video/", plate: "image/" } as con
 export const getUploadUrl = createServerFn({ method: "POST" })
   .inputValidator((data) => uploadSchema.parse(data))
   .handler(async ({ data }) => {
+    const rl = await import("./rate-limit.server");
+    await rl.limitIp("upload", 20, rl.MSG_TRIES);
     const admin = await checkToken(data.request_id, data.public_token);
 
     if (!data.content_type.startsWith(KIND_PREFIX[data.kind])) {
@@ -127,7 +132,7 @@ export const submitRequest = createServerFn({ method: "POST" })
       .eq("mobile", data.mobile)
       .gte("created_at", since);
     if ((count ?? 0) >= 5) {
-      throw new Error("This number has sent 5 requests today, which is the limit. Try again tomorrow, or message Sam on WhatsApp.");
+      throw new Error("You've sent a few requests already. Try again in an hour, or message Sam on WhatsApp.");
     }
 
     const { data: settings } = await admin

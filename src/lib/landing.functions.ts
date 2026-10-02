@@ -35,6 +35,8 @@ export const getLandingInfo = createServerFn({ method: "GET" }).handler(async ()
 export const checkCoverage = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ postcode: z.string().trim().min(2).max(10) }).parse(d))
   .handler(async ({ data }) => {
+    const rl = await import("./rate-limit.server");
+    await rl.limitIp("coverage", 30, rl.MSG_TRIES);
     const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(data.postcode)}`);
     if (res.status === 404) return { kind: "invalid" as const };
     if (!res.ok) return { kind: "unknown" as const };
