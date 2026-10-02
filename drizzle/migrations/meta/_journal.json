@@ -43,6 +43,13 @@
       "when": 1790878225313,
       "tag": "0005_booking_confirmation_email",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790909139455,
+      "tag": "0006_sam_view_action_log",
+      "breakpoints": true
     }
   ]
 }
