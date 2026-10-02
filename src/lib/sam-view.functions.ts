@@ -41,7 +41,7 @@ export const getSamView = createServerFn({ method: "POST" })
     const d = await detailCore(admin, r.id);
     return {
       ...d,
-      name: d.name ? d.name.trim().split(/\s+/)[0] : null,
+      name: d.name ? (d.name.trim().split(/\s+/)[0] ?? null) : null,
       mobile: maskMobile(d.mobile),
       email: maskEmail(d.email),
     };
