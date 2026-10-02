@@ -160,7 +160,7 @@ export function DetailPane({ id, onChanged, api }: { id: string; onChanged: () =
         </div>
         <dl className="mt-3 grid grid-cols-[100px_1fr] gap-x-3 gap-y-2 text-[15px]">
           <dt className="text-warm-gray">Mobile</dt>
-          <dd>{d.mobile ? <a className="text-baba-red" href={`tel:${d.mobile}`}>{d.mobile}</a> : "Not given"}</dd>
+          <dd>{d.mobile ? (d.mobile.includes("•") ? <span className="num">{d.mobile}</span> : <a className="text-baba-red" href={`tel:${d.mobile}`}>{d.mobile}</a>) : "Not given"}</dd>
           <dt className="text-warm-gray">Email</dt>
           <dd className="break-all">{d.email ?? "Not given"}</dd>
           <dt className="text-warm-gray">Postcode</dt>
